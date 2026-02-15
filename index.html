@@ -1,0 +1,3276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWINGLE — Mappa Completa dell'App</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0F;
+  --bg-card: #13131A;
+  --bg-elevated: #1A1A24;
+  --bg-hover: #22222F;
+  --purple: #8B5CF6;
+  --purple-light: #A78BFA;
+  --purple-glow: rgba(139,92,246,0.15);
+  --gold: #F59E0B;
+  --gold-light: #FBBF24;
+  --green: #10B981;
+  --red: #EF4444;
+  --blue: #3B82F6;
+  --pink: #EC4899;
+  --text: #F1F1F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --border: #2A2A35;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ═══════ HERO ═══════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(139,92,246,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(245,158,11,0.05) 0%, transparent 50%);
+  animation: heroPulse 8s ease-in-out infinite alternate;
+}
+@keyframes heroPulse {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.1) rotate(3deg); }
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  background: linear-gradient(135deg, var(--purple-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.hero-sub {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--purple-light);
+}
+.stat-label { font-size: 0.85rem; color: var(--text-muted); }
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ═══════ NAV ═══════ */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 0.5rem 1.2rem;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+
+/* ═══════ SECTIONS ═══════ */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-num {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  line-height: 48px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+.section-desc {
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* ═══════ FLOW DIAGRAM ═══════ */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.flow-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  transition: all 0.3s;
+  cursor: default;
+}
+.flow-step:hover {
+  border-color: var(--purple);
+  box-shadow: 0 0 30px var(--purple-glow);
+  transform: translateY(-2px);
+}
+.flow-step.highlight-purple { border-left: 4px solid var(--purple); }
+.flow-step.highlight-gold { border-left: 4px solid var(--gold); }
+.flow-step.highlight-green { border-left: 4px solid var(--green); }
+.flow-step.highlight-pink { border-left: 4px solid var(--pink); }
+.flow-step.highlight-blue { border-left: 4px solid var(--blue); }
+.flow-step.highlight-red { border-left: 4px solid var(--red); }
+
+.flow-arrow {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--purple), transparent);
+  position: relative;
+}
+.flow-arrow::after {
+  content: '▼';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--purple);
+  font-size: 0.7rem;
+}
+.flow-label {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.flow-detail {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.flow-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-screen { background: rgba(139,92,246,0.15); color: var(--purple-light); }
+.tag-action { background: rgba(16,185,129,0.15); color: var(--green); }
+.tag-decision { background: rgba(245,158,11,0.15); color: var(--gold); }
+.tag-result { background: rgba(236,72,153,0.15); color: var(--pink); }
+.tag-system { background: rgba(59,130,246,0.15); color: var(--blue); }
+
+/* ═══════ PHONE MOCKUP ═══════ */
+.phone-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+.phone {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.phone:hover {
+  border-color: var(--purple);
+  box-shadow: 0 8px 40px var(--purple-glow);
+  transform: translateY(-4px);
+}
+.phone-header {
+  padding: 1rem 1.2rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.phone-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.phone-badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.badge-free { background: rgba(107,114,128,0.2); color: var(--text-muted); }
+.badge-premium { background: rgba(139,92,246,0.2); color: var(--purple-light); }
+.badge-vip { background: rgba(245,158,11,0.2); color: var(--gold); }
+.phone-body {
+  padding: 1.2rem;
+  min-height: 200px;
+}
+.phone-element {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.phone-element:hover { border-color: var(--border); }
+.phone-element-label {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+.phone-navbar {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.75rem 0.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+.navbar-item {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+.navbar-item.active-tab { color: var(--purple-light); }
+.navbar-icon {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.navbar-item-center {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--gold);
+  margin-top: -12px;
+}
+.navbar-icon-center {
+  font-size: 1.6rem;
+  display: block;
+  background: linear-gradient(135deg, var(--purple), var(--gold));
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 0.15rem;
+}
+
+/* ═══════ SPLIT FLOW ═══════ */
+.split-flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  max-width: 700px;
+  width: 100%;
+}
+.split-branch {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.split-branch h4 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ═══════ COMPARISON TABLE ═══════ */
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 2rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.compare-table th {
+  background: var(--purple);
+  color: white;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.compare-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.compare-table tr:nth-child(even) td { background: var(--bg-card); }
+.compare-table tr:nth-child(odd) td { background: var(--bg-elevated); }
+.compare-table td:first-child { text-align: left; font-weight: 500; }
+.check { color: var(--green); font-weight: 700; }
+.cross { color: var(--red); font-weight: 700; }
+.limited { color: var(--gold); font-weight: 500; font-size: 0.8rem; }
+
+/* ═══════ INFO BOXES ═══════ */
+.info-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.info-box.purple-box { border-left: 4px solid var(--purple); }
+.info-box.gold-box { border-left: 4px solid var(--gold); }
+.info-box.green-box { border-left: 4px solid var(--green); }
+.info-box.red-box { border-left: 4px solid var(--red); }
+.info-box h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.info-box p, .info-box li {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.info-box ul {
+  list-style: none;
+  padding: 0;
+}
+.info-box li {
+  padding: 0.3rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.info-box li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--purple-light);
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 768px) {
+  .split-flow { grid-template-columns: 1fr; }
+  .phone-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .section { padding: 3rem 1rem; }
+  .sticky-nav { justify-content: flex-start; }
+}
+
+/* ═══════ DIVIDER ═══════ */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 2rem 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>SWINGLE</h1>
+    <p class="hero-sub">Mappa Completa dell'App</p>
+    <p class="hero-desc">Ogni schermata, ogni flusso, ogni interazione. Dal primo tocco all'incontro reale.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Tab Navbar</div></div>
+      <div class="stat"><div class="stat-num">35</div><div class="stat-label">Sezioni</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Schermate</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Piani Utente</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Incontri Reali</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ Scorri per esplorare</div>
+</div>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav class="sticky-nav" id="stickyNav">
+  <button class="nav-btn active" onclick="scrollTo_('onboarding')">Onboarding</button>
+  <button class="nav-btn" onclick="scrollTo_('navbar')">Navbar</button>
+  <button class="nav-btn" onclick="scrollTo_('mappa')">Mappa</button>
+  <button class="nav-btn" onclick="scrollTo_('ai')">AI Optimizer</button>
+  <button class="nav-btn" onclick="scrollTo_('casa')">Casa</button>
+  <button class="nav-btn" onclick="scrollTo_('messaggi')">Messaggi</button>
+  <button class="nav-btn" onclick="scrollTo_('profilo')">Profilo</button>
+  <button class="nav-btn" onclick="scrollTo_('caccia')">Caccia al Tesoro</button>
+  <button class="nav-btn" onclick="scrollTo_('shop')">Shop & Piani</button>
+  <button class="nav-btn" onclick="scrollTo_('permessi')">Permessi per Piano</button>
+  <button class="nav-btn" onclick="scrollTo_('postmatch')">Post-Match</button>
+  <button class="nav-btn" onclick="scrollTo_('sicurezza')">Sicurezza</button>
+  <button class="nav-btn" onclick="scrollTo_('achievement')">Achievement</button>
+  <button class="nav-btn" onclick="scrollTo_('flussolocale')">Flusso LOCALE</button>
+  <button class="nav-btn" onclick="scrollTo_('richieste')">Richieste & Scadenze</button>
+  <button class="nav-btn" onclick="scrollTo_('ritorno')">Riapertura App</button>
+  <button class="nav-btn" onclick="scrollTo_('spotify')">Spotify</button>
+  <button class="nav-btn" onclick="scrollTo_('privacy')">Privacy & GDPR</button>
+  <button class="nav-btn" onclick="scrollTo_('coldstart')">Cold Start</button>
+  <button class="nav-btn" onclick="scrollTo_('ricavi')">Proiezioni Ricavi</button>
+  <button class="nav-btn" onclick="scrollTo_('competitor')">vs Competitor</button>
+  <button class="nav-btn" onclick="scrollTo_('offline')">Offline</button>
+  <button class="nav-btn" onclick="scrollTo_('zone')">Zone Mappa</button>
+  <button class="nav-btn" onclick="scrollTo_('push')">Notifiche Push</button>
+  <button class="nav-btn" onclick="scrollTo_('lingua')">Multi-lingua</button>
+  <button class="nav-btn" onclick="scrollTo_('assaggio')">Primo Assaggio</button>
+  <button class="nav-btn" onclick="scrollTo_('vuote')">Zone Vuote</button>
+  <button class="nav-btn" onclick="scrollTo_('kpi')">KPI</button>
+  <button class="nav-btn" onclick="scrollTo_('aiproactive')">AI Proattiva</button>
+  <button class="nav-btn" onclick="scrollTo_('gdprai')">GDPR & AI Compliance</button>
+  <button class="nav-btn" onclick="scrollTo_('pagamenti')">Pagamenti</button>
+  <button class="nav-btn" onclick="scrollTo_('referral')">Referral</button>
+  <button class="nav-btn" onclick="scrollTo_('supporto')">Supporto</button>
+  <button class="nav-btn" onclick="scrollTo_('gruppi')">Gruppi & Caccia</button>
+  <button class="nav-btn" onclick="scrollTo_('moderazione')">Moderazione</button>
+</nav>
+
+<!-- ═══════════════════════ 1. ONBOARDING ═══════════════════════ -->
+<div class="section" id="onboarding">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2 class="section-title">Primo Accesso — Onboarding</h2>
+    <p class="section-desc">Dal download all'atterraggio sulla mappa. Ogni passo che l'utente vede la prima volta che apre SWINGLE.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Schermata</span> Splash Screen</div>
+      <div class="flow-detail">Logo SWINGLE animato su sfondo nero. Durata: 2 secondi. L'utente non tocca nulla, transizione automatica.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Schermata</span> Intro Slides (3-4 pagine)</div>
+      <div class="flow-detail">
+        <strong>Slide 1:</strong> "Connettiti con chi è vicino a te" — illustrazione mappa con pin<br>
+        <strong>Slide 2:</strong> "Le emoji parlano per te" — mostra blocchi icone<br>
+        <strong>Slide 3:</strong> "Incontra dal vivo, non chattare per sempre" — illustrazione caccia al tesoro<br>
+        <strong>Slide 4:</strong> "Tre mondi, un'app" — PIAZZA / LOCALE / CASA<br>
+        <em style="color:var(--text-muted)">Swipe orizzontale tra slide. Pulsante "Inizia" sull'ultima.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-red">
+      <div class="flow-label"><span class="flow-tag tag-action">Obbligatorio</span> 🔒 GDPR — Accetta T&C e Privacy</div>
+      <div class="flow-detail">
+        <strong>Prima di qualsiasi dato personale.</strong> Senza accettazione non si procede.<br>
+        <strong>Checkbox obbligatori:</strong><br>
+        • Termini e Condizioni (link leggibile)<br>
+        • Informativa Privacy GDPR Art. 13 (cosa raccogliamo, perché, per quanto)<br>
+        <strong>Checkbox opzionali:</strong><br>
+        • Consenso marketing (email/notifiche promozionali)<br>
+        <em style="color:var(--text-muted)">Pulsante "Accetto e Continua" attivo solo dopo checkbox obbligatori. Nessun accesso alla geolocalizzazione in questa fase.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Registrazione</div>
+      <div class="flow-detail">
+        <strong>Campi richiesti (schermata unica):</strong><br>
+        • Età (verifica ≥18) · Nickname · Nome · Cognome<br>
+        • Numero di telefono → OTP via SMS (Twilio)<br>
+        <em style="color:var(--text-muted)">Nessun email. Nessun social login. Solo telefono.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Singolo o Gruppo?</div>
+      <div class="flow-detail">
+        <strong>Schermata con due card grandi:</strong><br>
+        🧑 <strong>Singolo</strong> — "Sono da solo/a"<br>
+        👥 <strong>Gruppo</strong> — "Siamo in gruppo" → apre sotto-schermata: quanti M? quanti F? chi è il leader? descrizione interna (non visibile ad altri, serve all'AI).<br>
+        <em style="color:var(--text-muted)">Modificabile in seguito dal Profilo.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Completamento Profilo</div>
+      <div class="flow-detail">
+        <strong>Step 1 — Foto:</strong> carica 1-6 foto (drag & drop per riordinare)<br>
+        <strong>Step 2 — Orientamento:</strong> cosa cerco? (M / F / Altro / Tutti)<br>
+        <strong>Step 3 — Filtro matching:</strong> voglio matchare con Singoli / Gruppi / Tutti<br>
+        <strong>Step 4 — Blocchi Emoji:</strong> scegli 3-4 blocchi, poi 3 icone per blocco<br>
+        <strong>Step 5 — Spotify:</strong> collega canzoni preferite (opzionale, skip)
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Oggi come sei? 🚶 o 🚗</div>
+      <div class="flow-detail">
+        <strong>Schermata amichevole con due opzioni:</strong><br>
+        🚶 <strong>"A piedi"</strong> — matcherai solo con chi è a piedi<br>
+        🚗 <strong>"In macchina"</strong> — matcherai solo con chi è in macchina<br>
+        <em style="color:var(--text-muted)">Tono: "Hey! Oggi come ti muovi? Goditi il viaggio 🎉"</em><br>
+        <em style="color:var(--text-muted)">Appare ad ogni apertura dell'app. Modificabile in Profilo.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Schermata</span> Mini Tutorial Animato</div>
+      <div class="flow-detail">
+        3 card animate rapide (5 secondi ciascuna, skippabili):<br>
+        <strong>1.</strong> "PIAZZA — Esplora la mappa, trova persone, parti per la Caccia al Tesoro"<br>
+        <strong>2.</strong> "LOCALE — Sei in un bar? Scopri chi c'è intorno"<br>
+        <strong>3.</strong> "CASA — Il tuo diario di viaggio personale"<br>
+        <em style="color:var(--text-muted)">Appare solo al primo accesso.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Arrivo</span> Atterraggio su MAPPA (PIAZZA)</div>
+      <div class="flow-detail">
+        L'utente atterra sulla mappa geolocalizzata di PIAZZA. Switch PIAZZA/LOCALE in alto. Saldo SWING in alto a destra. La navbar è visibile in basso.<br>
+        <em style="color:var(--gold)">📍 La mappa usa una posizione approssimativa (zona/città). Il GPS preciso 1:1 NON è ancora attivo — verrà richiesto solo alla prima Caccia al Tesoro o al primo uso di LOCALE.</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 2. NAVBAR ═══════════════════════ -->
+<div class="section" id="navbar">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2 class="section-title">Navbar — Le 5 Tab</h2>
+    <p class="section-desc">Sempre visibile in basso. La MAPPA è al centro (protagonista). Ordine studiato per il pollice.</p>
+  </div>
+
+  <!-- Phone mockup of navbar -->
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-body" style="min-height:100px; display:flex; align-items:center; justify-content:center;">
+      <p style="color:var(--text-muted); font-size:0.9rem; text-align:center;">— Contenuto della schermata attiva —</p>
+    </div>
+    <div class="phone-navbar">
+      <div class="navbar-item">
+        <span class="navbar-icon">🏠</span>
+        CASA
+      </div>
+      <div class="navbar-item">
+        <span class="navbar-icon">🧠</span>
+        AI
+      </div>
+      <div class="navbar-item-center">
+        <span class="navbar-icon-center">🗺️</span>
+        MAPPA
+      </div>
+      <div class="navbar-item">
+        <span class="navbar-icon">💬</span>
+        MSG
+      </div>
+      <div class="navbar-item">
+        <span class="navbar-icon">👤</span>
+        PROFILO
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box purple-box" style="max-width:600px; margin:2rem auto;">
+    <h4>Perché questo ordine?</h4>
+    <ul>
+      <li><strong>CASA</strong> (sinistra) — passiva, diario, non urgente</li>
+      <li><strong>AI</strong> (sinistra-centro) — la usi prima di cercare persone per ottimizzare</li>
+      <li><strong>🗺️ MAPPA</strong> (centro, grande) — protagonista, dove vivi l'esperienza</li>
+      <li><strong>MSG</strong> (destra-centro) — richieste, chat, notifiche</li>
+      <li><strong>PROFILO</strong> (destra) — impostazioni, shop, abbonamenti</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 3. MAPPA ═══════════════════════ -->
+<div class="section" id="mappa">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2 class="section-title">MAPPA — Schermata Principale</h2>
+    <p class="section-desc">Il cuore dell'app. Switch PIAZZA/LOCALE in alto. Mappa geolocalizzata. Saldo SWING visibile.</p>
+  </div>
+
+  <div class="phone-row">
+    <!-- PIAZZA -->
+    <div class="phone">
+      <div class="phone-header">
+        <span class="phone-title">🗺️ MAPPA — Modalità PIAZZA</span>
+        <span class="phone-badge badge-vip">VIP</span>
+      </div>
+      <div class="phone-body">
+        <div class="phone-element">
+          <div class="phone-element-label">Barra superiore</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>[ <strong style="color:var(--purple-light)">PIAZZA</strong> | LOCALE ] ← switch</span>
+            <span style="color:var(--gold)">🪙 64 SWING</span>
+          </div>
+        </div>
+        <div class="phone-element" style="min-height:100px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(139,92,246,0.05), rgba(59,130,246,0.05));">
+          <div style="text-align:center;">
+            <div style="font-size:2rem;">🗺️</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Mappa geolocalizzata con zone colorate</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Ogni zona mostra il conteggio persone</div>
+          </div>
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">Tocco su una zona</div>
+          Si apre sheet con dettagli zona. Contenuto varia per piano (vedi tabella permessi).
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">Azioni possibili</div>
+          • Esplorare zone · Vedere conteggi/dettagli · Inviare richieste · Attivare Caccia al Tesoro (VIP)
+        </div>
+      </div>
+      <div class="phone-navbar">
+        <div class="navbar-item"><span class="navbar-icon">🏠</span>CASA</div>
+        <div class="navbar-item"><span class="navbar-icon">🧠</span>AI</div>
+        <div class="navbar-item-center active-tab"><span class="navbar-icon-center">🗺️</span>MAPPA</div>
+        <div class="navbar-item"><span class="navbar-icon">💬</span>MSG</div>
+        <div class="navbar-item"><span class="navbar-icon">👤</span>IO</div>
+      </div>
+    </div>
+
+    <!-- LOCALE -->
+    <div class="phone">
+      <div class="phone-header">
+        <span class="phone-title">🗺️ MAPPA — Modalità LOCALE</span>
+        <span class="phone-badge badge-premium">PREMIUM</span>
+      </div>
+      <div class="phone-body">
+        <div class="phone-element">
+          <div class="phone-element-label">Barra superiore</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>[ PIAZZA | <strong style="color:var(--purple-light)">LOCALE</strong> ] ← switch</span>
+            <span style="color:var(--gold)">🪙 64 SWING</span>
+          </div>
+        </div>
+        <div class="phone-element" style="min-height:100px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(16,185,129,0.05), rgba(59,130,246,0.05));">
+          <div style="text-align:center;">
+            <div style="font-size:2rem;">📍</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Locali su Apple MapKit (gratis)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Dati aggiornati da Google Places ogni 2-4h</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">+ persone SWINGLE attive in ogni locale</div>
+          </div>
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">Tocco su un locale</div>
+          Vedi le persone presenti. PREMIUM: genere. VIP: % + emoji + radar.
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">Differenze da PIAZZA</div>
+          • NO Caccia al Tesoro · Chat vocale + scritta · Foto subito dopo accettazione · Radar VIP
+        </div>
+      </div>
+      <div class="phone-navbar">
+        <div class="navbar-item"><span class="navbar-icon">🏠</span>CASA</div>
+        <div class="navbar-item"><span class="navbar-icon">🧠</span>AI</div>
+        <div class="navbar-item-center active-tab"><span class="navbar-icon-center">🗺️</span>MAPPA</div>
+        <div class="navbar-item"><span class="navbar-icon">💬</span>MSG</div>
+        <div class="navbar-item"><span class="navbar-icon">👤</span>IO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box gold-box" style="max-width:700px; margin:2rem auto;">
+    <h4>🪙 Saldo SWING — Sempre visibile</h4>
+    <p>In alto a destra nella mappa, l'utente vede sempre il suo saldo SWING. Cliccando sull'icona, va direttamente allo Shop per ricaricare. Questo crea un promemoria costante senza essere invasivo.</p>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:0 auto;">
+    <h4>📍 Logica GPS — Tre livelli di posizione</h4>
+    <ul>
+      <li><strong>Mappa PIAZZA (sempre):</strong> posizione approssimativa (zona/città). Nessun permesso speciale richiesto. Sufficiente per vedere le zone e i conteggi.</li>
+      <li><strong>Caccia al Tesoro (su richiesta):</strong> GPS preciso 1:1 in tempo reale. Chiesto al primo uso, poi automatico. Serve per navigazione verso il punto di ritrovo.</li>
+      <li><strong>LOCALE (su richiesta):</strong> GPS preciso per verificare che sei nel locale. Chiesto al primo uso, poi automatico.</li>
+    </ul>
+    <p style="margin-top:0.5rem;"><em>L'utente non viene bombardato di permessi all'inizio. Li chiediamo solo quando servono davvero, con una spiegazione chiara del perché.</em></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 4. AI OPTIMIZER ═══════════════════════ -->
+<div class="section" id="ai">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2 class="section-title">AI Optimizer</h2>
+    <p class="section-desc">Tab dedicata nella navbar. L'utente vede le sue icone e può ottimizzarle con l'AI. Feedback visivo in tempo reale.</p>
+  </div>
+
+  <div class="phone-row">
+    <div class="phone">
+      <div class="phone-header">
+        <span class="phone-title">🧠 AI Optimizer — Prima</span>
+      </div>
+      <div class="phone-body">
+        <div class="phone-element">
+          <div class="phone-element-label">I tuoi blocchi attivi</div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.3rem;">
+            <span style="background:rgba(239,68,68,0.15); padding:0.3rem 0.7rem; border-radius:8px; font-size:0.85rem;">🔥 HOT</span>
+            <span style="background:rgba(16,185,129,0.15); padding:0.3rem 0.7rem; border-radius:8px; font-size:0.85rem;">💪 SPORT</span>
+          </div>
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">HOT — Le tue icone</div>
+          <div style="font-size:1.5rem; margin-top:0.3rem;">🔥 😈 💋</div>
+        </div>
+        <div class="phone-element">
+          <div class="phone-element-label">SPORT — Le tue icone</div>
+          <div style="font-size:1.5rem; margin-top:0.3rem;">⚽ 🏋️ 🧘</div>
+        </div>
+        <div class="phone-element" style="text-align:center;">
+          <div style="font-size:2rem; font-weight:700; color:var(--text-muted);">23</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">persone compatibili nella tua zona</div>
+        </div>
+        <div style="text-align:center; margin-top:0.5rem;">
+          <div style="display:inline-block; background:linear-gradient(135deg, var(--purple), var(--gold)); padding:0.7rem 2rem; border-radius:99px; font-weight:700; font-size:0.9rem;">
+            🧠 Ottimizza — 7 SWING
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-header">
+        <span class="phone-title">🧠 AI Optimizer — Dopo</span>
+        <span style="color:var(--green); font-size:0.8rem; font-weight:600;">✨ Ottimizzato!</span>
+      </div>
+      <div class="phone-body">
+        <div class="phone-element">
+          <div class="phone-element-label">I tuoi blocchi (invariati)</div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.3rem;">
+            <span style="background:rgba(239,68,68,0.15); padding:0.3rem 0.7rem; border-radius:8px; font-size:0.85rem;">🔥 HOT</span>
+            <span style="background:rgba(16,185,129,0.15); padding:0.3rem 0.7rem; border-radius:8px; font-size:0.85rem;">💪 SPORT</span>
+          </div>
+        </div>
+        <div class="phone-element" style="border: 1px solid var(--green);">
+          <div class="phone-element-label" style="color:var(--green);">HOT — Icone ottimizzate ✨</div>
+          <div style="font-size:1.5rem; margin-top:0.3rem;">🔥 <span style="text-decoration:line-through; opacity:0.3;">😈</span>→🌶️ <span style="text-decoration:line-through; opacity:0.3;">💋</span>→🏨</div>
+          <div style="font-size:0.7rem; color:var(--green); margin-top:0.2rem;">2 icone sostituite</div>
+        </div>
+        <div class="phone-element" style="border: 1px solid var(--green);">
+          <div class="phone-element-label" style="color:var(--green);">SPORT — Icone ottimizzate ✨</div>
+          <div style="font-size:1.5rem; margin-top:0.3rem;">⚽ 🏋️ <span style="text-decoration:line-through; opacity:0.3;">🧘</span>→🚴</div>
+          <div style="font-size:0.7rem; color:var(--green); margin-top:0.2rem;">1 icona sostituita</div>
+        </div>
+        <div class="phone-element" style="text-align:center; border: 1px solid var(--green);">
+          <div style="font-size:2rem; font-weight:700; color:var(--green);">23 → 41</div>
+          <div style="font-size:0.75rem; color:var(--green);">persone compatibili — +78% 🚀</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; justify-content:center; margin-top:0.5rem;">
+          <div style="background:var(--green); padding:0.6rem 1.5rem; border-radius:99px; font-weight:700; font-size:0.85rem;">✓ Conferma</div>
+          <div style="background:var(--bg-elevated); border:1px solid var(--border); padding:0.6rem 1.5rem; border-radius:99px; font-size:0.85rem; color:var(--text-muted);">✗ Annulla</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Optimizer rules -->
+  <div style="max-width:700px; margin:2rem auto; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+    <div class="info-box green-box">
+      <h4>✓ Conferma</h4>
+      <ul>
+        <li>Le icone si aggiornano definitivamente</li>
+        <li>Il nuovo conteggio persone resta attivo</li>
+        <li>I 7 SWING sono spesi</li>
+      </ul>
+    </div>
+    <div class="info-box red-box">
+      <h4>✗ Annulla</h4>
+      <ul>
+        <li><strong>Primo annullo: GRATIS</strong> — le icone tornano come prima, i 7 SWING vengono restituiti</li>
+        <li><strong>Dal secondo annullo in poi:</strong> popup di conferma → "Perderai i 7 SWING usati. Sei sicuro?" → Se conferma: icone tornano come prima, SWING persi</li>
+        <li>Vuoi riprovare? Paghi altri 7 SWING</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box purple-box" style="max-width:700px; margin:2rem auto;">
+    <h4>Cosa vede l'utente FREE?</h4>
+    <p>L'utente FREE accede alla tab AI, vede le sue icone e il conteggio persone. Quando clicca "Ottimizza", appare un overlay: <strong>"Sblocca con 7 SWING"</strong> con preview sfocata delle icone che cambierebbero. Punto di conversione fortissimo — l'utente vede il potenziale ma deve pagare.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 5. CASA ═══════════════════════ -->
+<div class="section" id="casa">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2 class="section-title">CASA — Diario Geografico</h2>
+    <p class="section-desc">Non è una modalità di matching. Non porta a incontri. È la tua mappa personale: dove hai usato SWINGLE e dove sei stato nel mondo.</p>
+  </div>
+
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">🏠 CASA — La Mia Mappa</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="min-height:120px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(139,92,246,0.05), rgba(16,185,129,0.05));">
+        <div style="text-align:center;">
+          <div style="font-size:2rem;">🌍</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Mappa mondiale interattiva</div>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span style="width:12px; height:12px; border-radius:50%; background:var(--purple); display:inline-block;"></span>
+          <strong style="font-size:0.85rem;">Pin viola</strong>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Zone dove ho usato SWINGLE</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span style="width:12px; height:12px; border-radius:50%; background:var(--green); display:inline-block;"></span>
+          <strong style="font-size:0.85rem;">Pin verde</strong>
+          <span style="font-size:0.8rem; color:var(--text-muted);">I miei viaggi personali</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div class="phone-element-label">Tocco su un pin</div>
+        Popup con città/capitale visitata.
+      </div>
+      <div class="phone-element">
+        <div class="phone-element-label">Aggiungi viaggio</div>
+        Bottone "+" per inserire manualmente città/capitali visitate nel mondo.
+      </div>
+    </div>
+    <div class="phone-navbar">
+      <div class="navbar-item active-tab"><span class="navbar-icon">🏠</span>CASA</div>
+      <div class="navbar-item"><span class="navbar-icon">🧠</span>AI</div>
+      <div class="navbar-item-center"><span class="navbar-icon-center">🗺️</span>MAPPA</div>
+      <div class="navbar-item"><span class="navbar-icon">💬</span>MSG</div>
+      <div class="navbar-item"><span class="navbar-icon">👤</span>IO</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 6. MESSAGGI ═══════════════════════ -->
+<div class="section" id="messaggi">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2 class="section-title">Messaggi — Centro Comunicazioni</h2>
+    <p class="section-desc">4 sezioni interne. Badge numerici rossi per non perdere nulla. Le richieste sono ordinate per compatibilità AI (top match in cima).</p>
+  </div>
+
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">💬 Messaggi</span>
+    </div>
+    <div class="phone-body">
+      <div style="display:flex; gap:0.5rem; margin-bottom:1rem; overflow-x:auto;">
+        <div style="background:var(--purple); color:white; padding:0.4rem 1rem; border-radius:99px; font-size:0.8rem; font-weight:600; white-space:nowrap;">Richieste <span style="background:var(--red); color:white; padding:0.1rem 0.5rem; border-radius:99px; font-size:0.65rem; margin-left:0.3rem;">3</span></div>
+        <div style="background:var(--bg-elevated); color:var(--text-muted); padding:0.4rem 1rem; border-radius:99px; font-size:0.8rem; white-space:nowrap;">Cacce <span style="background:var(--gold); color:black; padding:0.1rem 0.5rem; border-radius:99px; font-size:0.65rem; margin-left:0.3rem;">1</span></div>
+        <div style="background:var(--bg-elevated); color:var(--text-muted); padding:0.4rem 1rem; border-radius:99px; font-size:0.8rem; white-space:nowrap;">Chat</div>
+        <div style="background:var(--bg-elevated); color:var(--text-muted); padding:0.4rem 1rem; border-radius:99px; font-size:0.8rem; white-space:nowrap;">Attività</div>
+      </div>
+      <div class="phone-element" style="border-left:3px solid var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">⭐ Top Match Consigliato</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Zona: Duomo · 2 min fa</div>
+          </div>
+          <div style="display:flex; gap:0.3rem;">
+            <span style="background:var(--green); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;">✓</span>
+            <span style="background:var(--red); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;">✗</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">Richiesta da Zona Santa Croce</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">15 min fa</div>
+          </div>
+          <div style="display:flex; gap:0.3rem;">
+            <span style="background:var(--green); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;">✓</span>
+            <span style="background:var(--red); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;">✗</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-element" style="opacity:0.6;">
+        <div style="font-weight:600; font-size:0.9rem;">Richiesta da Zona Signoria</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">1 ora fa</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:700px; margin:2rem auto; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+    <div class="info-box purple-box">
+      <h4>📩 Richieste</h4>
+      <ul>
+        <li>Ordinate per AI: top match consigliato in cima</li>
+        <li>Accetta ✓ o Rifiuta ✗</li>
+        <li>Da PIAZZA: accetta → parte Caccia</li>
+        <li>Da LOCALE: accetta → foto + chat</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box">
+      <h4>🎯 Cacce Attive</h4>
+      <ul>
+        <li>Cacce al Tesoro in corso</li>
+        <li>Inviti a cacce ricevuti</li>
+        <li>Stato: "In cammino", "Trivia", "Arrivo"</li>
+        <li>Tocca per riprendere la navigazione</li>
+      </ul>
+    </div>
+    <div class="info-box green-box">
+      <h4>💬 Chat</h4>
+      <ul>
+        <li>PIAZZA: messaggi preimpostati</li>
+        <li>LOCALE: chat vocale + scritta libera</li>
+        <li>Cronologia conversazioni</li>
+        <li>Badge non letti</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-left:4px solid var(--blue);">
+      <h4>🔔 Attività</h4>
+      <ul>
+        <li>Match completati</li>
+        <li>Achievement sbloccati</li>
+        <li>SWING guadagnati</li>
+        <li>Aggiornamenti sistema</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 7. PROFILO ═══════════════════════ -->
+<div class="section" id="profilo">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2 class="section-title">Profilo — Il Tuo Spazio</h2>
+    <p class="section-desc">Foto, icone, Spotify, impostazioni, shop. Tutto ciò che riguarda TE vive qui.</p>
+  </div>
+
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">👤 Il Mio Profilo</span>
+      <span class="phone-badge badge-free">FREE</span>
+    </div>
+    <div class="phone-body">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <div style="width:80px; height:80px; border-radius:50%; background:var(--bg-elevated); margin:0 auto 0.5rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">📷</div>
+        <div style="font-weight:700;">NickName</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">🚶 A piedi · 🧑 Singolo · Cerca: F</div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>📸 Le mie foto</span>
+          <span style="color:var(--text-muted);">→</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🎨 I miei blocchi / icone</span>
+          <span style="color:var(--text-muted);">→</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🎵 Spotify</span>
+          <span style="color:var(--text-muted);">→</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>👥 Singolo / Gruppo</span>
+          <span style="font-size:0.75rem; color:var(--gold);">Modifica →</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.2rem;">Scelto al login. Qui puoi cambiarlo.</div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🎯 Cerca: Singoli / Gruppi / Tutti</span>
+          <span style="font-size:0.75rem; color:var(--gold);">Modifica →</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.2rem;">Scelto al login. Qui puoi cambiarlo.</div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🚶/🚗 Come mi muovo oggi</span>
+          <span style="font-size:0.75rem; color:var(--gold);">Modifica →</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.2rem;">Chiesto all'apertura app. Qui puoi cambiarlo.</div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>💕 Orientamento (cosa cerco: M/F/Altro)</span>
+          <span style="font-size:0.75rem; color:var(--gold);">Modifica →</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.2rem;">Scelto in registrazione. Qui puoi cambiarlo.</div>
+      </div>
+      <div class="divider"></div>
+      <div class="phone-element" style="background:linear-gradient(135deg, rgba(139,92,246,0.1), rgba(245,158,11,0.1)); border:1px solid var(--purple);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:700;">⭐ Abbonamenti & Shop SWING</span>
+          <span style="color:var(--gold);">→</span>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>⚙️ Impostazioni</span>
+          <span style="color:var(--text-muted);">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 8. CACCIA AL TESORO ═══════════════════════ -->
+<div class="section" id="caccia">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2 class="section-title">Caccia al Tesoro — Il Flusso Completo</h2>
+    <p class="section-desc">Dal match all'incontro reale. Solo in PIAZZA. Ogni singolo passo.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Mappa</span> L'utente esplora le zone</div>
+      <div class="flow-detail">Vede il conteggio persone nelle zone (FREE: solo numero. PREMIUM: genere. VIP: %, emoji, affinità).</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Invia richiesta di match</div>
+      <div class="flow-detail">L'utente seleziona una persona/gruppo nella zona e invia la richiesta. Costa SWING per i FREE. Incluso per PREMIUM/VIP.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Sistema</span> L'altro utente riceve la richiesta</div>
+      <div class="flow-detail">Push notification + badge rosso nella sezione Messaggi → Richieste. La richiesta appare ordinata per AI (top consigliato in cima). Nessuna info sull'abbonamento dell'altro — solo il match.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Accetta o Rifiuta?</div>
+      <div class="flow-detail">
+        ✓ <strong>Accetta</strong> → si attiva la Caccia al Tesoro<br>
+        ✗ <strong>Rifiuta</strong> → l'altro riceve un "non ora" generico (nessun dettaglio)
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Sistema</span> Calcolo punto di ritrovo</div>
+      <div class="flow-detail">
+        <strong>📍 Prima Caccia al Tesoro:</strong> il sistema chiede il permesso GPS preciso — "SWINGLE ha bisogno della tua posizione per guidarti al punto di ritrovo". L'utente accetta una volta, poi dal secondo uso parte in automatico.<br><br>
+        L'AI calcola un punto equidistante tra i due utenti. A piedi: luogo pedonale. In macchina: piazza/parcheggio. Il sistema già sa la modalità di spostamento di entrambi (scelto al login).
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Schermata</span> Navigazione attiva</div>
+      <div class="flow-detail">
+        Schermata split:<br>
+        <strong>In alto:</strong> Mappa con percorso e countdown distanza<br>
+        <strong>Al centro:</strong> Foto dell'altro — COMPLETAMENTE BLUR all'inizio<br>
+        <strong>In basso:</strong> Trivia card + messaggi preimpostati ("Sto arrivando!", "Dove sei?")<br>
+        <strong>Barra:</strong> avanzamento percorso con indicatore blur foto
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Durante il percorso</span> Trivia sul match</div>
+      <div class="flow-detail">
+        Domande che aumentano o diminuiscono la compatibilità. Esempio: "Ti piace più la montagna o il mare?" — se rispondete uguale: +5%. Se diverso: -3%. Il punteggio si aggiorna in tempo reale.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Progresso</span> Foto si schiarisce</div>
+      <div class="flow-detail">
+        La foto parte blur 100%. Man mano che ti avvicini, si schiarisce progressivamente.<br>
+        <strong style="color:var(--gold);">PRIMA della metà del percorso: foto completamente chiara.</strong><br>
+        Motivo: l'utente ha tempo per decidere. Se la foto non piace → può annullare con abbastanza distanza.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Continuare o annullare?</div>
+      <div class="flow-detail">
+        L'utente ha visto la foto. Due opzioni:<br>
+        ✓ <strong>Continuo</strong> → la navigazione prosegue<br>
+        ✗ <strong>Annullo</strong> → la caccia termina, l'altro riceve un "l'avventura è finita" generico
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink" style="border-left:4px solid var(--gold); background: linear-gradient(135deg, var(--bg-card), rgba(245,158,11,0.05));">
+      <div class="flow-label"><span class="flow-tag tag-result">🎉 Arrivo</span> Incontro reale!</div>
+      <div class="flow-detail">
+        Entrambi arrivano al punto di ritrovo. Schermata celebrativa con compatibilità finale (base SWINGOAL™ + trivia). L'utente guadagna +2 SWING per aver completato la caccia. Pin CASA aggiornato automaticamente.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 9. SHOP & PIANI ═══════════════════════ -->
+<div class="section" id="shop">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2 class="section-title">Shop & Piani — Stile Tinder</h2>
+    <p class="section-desc">Dentro il Profilo. Card impattanti per i piani. Tabella confronto con ✓ e ✗. Pacchetti SWING sotto.</p>
+  </div>
+
+  <div class="phone" style="max-width:420px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">⭐ Abbonamenti</span>
+    </div>
+    <div class="phone-body" style="padding:0.75rem;">
+      <!-- Plan cards -->
+      <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+        <div style="flex:1; background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:0.75rem; text-align:center;">
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Free</div>
+          <div style="font-size:1.3rem; font-weight:700; margin:0.3rem 0;">€0</div>
+          <div style="font-size:0.7rem; color:var(--text-muted);">Base</div>
+        </div>
+        <div style="flex:1; background:linear-gradient(135deg, rgba(139,92,246,0.1), rgba(139,92,246,0.05)); border:2px solid var(--purple); border-radius:12px; padding:0.75rem; text-align:center;">
+          <div style="font-size:0.7rem; color:var(--purple-light); text-transform:uppercase;">Premium</div>
+          <div style="font-size:1.3rem; font-weight:700; margin:0.3rem 0; color:var(--purple-light);">€28</div>
+          <div style="font-size:0.7rem; color:var(--text-muted);">/mese</div>
+        </div>
+        <div style="flex:1; background:linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05)); border:2px solid var(--gold); border-radius:12px; padding:0.75rem; text-align:center;">
+          <div style="font-size:0.7rem; color:var(--gold); text-transform:uppercase;">VIP ⭐</div>
+          <div style="font-size:1.3rem; font-weight:700; margin:0.3rem 0; color:var(--gold);">€34</div>
+          <div style="font-size:0.7rem; color:var(--text-muted);">/mese</div>
+        </div>
+      </div>
+      <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; margin-bottom:0.5rem;">↓ Tocca un piano per confrontare ↓</div>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div style="max-width:700px; margin:2rem auto; overflow-x:auto;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="text-align:left;">Funzione</th>
+          <th>FREE</th>
+          <th style="background:rgba(139,92,246,0.8);">PREMIUM</th>
+          <th style="background:rgba(180,130,20,0.9);">VIP ⭐</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Visualizzare mappa e zone</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Vedere conteggio persone</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Completare profilo</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>CASA diario personale</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>AI Optimizer</td><td class="limited">SWING</td><td class="limited">SWING</td><td class="limited">SWING</td></tr>
+        <tr><td>Vedere genere (M/F/Altro)</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Interazioni al giorno</td><td class="limited">SWING</td><td class="limited">15/giorno</td><td class="check">∞</td></tr>
+        <tr><td>Filtri avanzati</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Caccia al Tesoro</td><td class="limited">1/sett</td><td class="limited">3/giorno</td><td class="check">∞</td></tr>
+        <tr><td>Vedere % compatibilità</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Vedere emoji/interessi altrui</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Composizione gruppi (M/F)</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Radar avanzato LOCALE</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Boost visibilità</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Chat vocale LOCALE</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>SWING Token inclusi/mese</td><td class="limited">0</td><td class="limited">22</td><td class="check">64</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SWING Packages -->
+  <h3 style="text-align:center; margin:3rem 0 1.5rem; color:var(--gold);">🪙 Pacchetti SWING Token</h3>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; max-width:900px; margin:0 auto;">
+    <div class="info-box" style="text-align:center; border-left:4px solid var(--text-muted);">
+      <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Starter</div>
+      <div style="font-size:2rem; font-weight:700;">10</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">SWING</div>
+      <div style="font-size:1.2rem; font-weight:700; color:var(--text); margin-top:0.5rem;">€4,99</div>
+      <div style="font-size:0.75rem; color:var(--text-muted);">€0,50/token</div>
+    </div>
+    <div class="info-box" style="text-align:center; border-left:4px solid var(--purple);">
+      <div style="font-size:0.75rem; color:var(--purple-light); text-transform:uppercase;">Explorer</div>
+      <div style="font-size:2rem; font-weight:700;">25</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">SWING</div>
+      <div style="font-size:1.2rem; font-weight:700; color:var(--text); margin-top:0.5rem;">€9,99</div>
+      <div style="font-size:0.75rem; color:var(--green);">-20% · €0,40/token</div>
+    </div>
+    <div class="info-box" style="text-align:center; border-left:4px solid var(--gold);">
+      <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase;">Hunter</div>
+      <div style="font-size:2rem; font-weight:700;">50</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">SWING</div>
+      <div style="font-size:1.2rem; font-weight:700; color:var(--text); margin-top:0.5rem;">€17,99</div>
+      <div style="font-size:0.75rem; color:var(--green);">-28% · €0,36/token</div>
+    </div>
+    <div class="info-box" style="text-align:center; border-left:4px solid var(--green);">
+      <div style="font-size:0.75rem; color:var(--green); text-transform:uppercase;">Legend ⭐</div>
+      <div style="font-size:2rem; font-weight:700;">100</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">SWING</div>
+      <div style="font-size:1.2rem; font-weight:700; color:var(--text); margin-top:0.5rem;">€29,99</div>
+      <div style="font-size:0.75rem; color:var(--green);">-40% · €0,30/token</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 10. PERMESSI PER PIANO ═══════════════════════ -->
+<div class="section" id="permessi">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2 class="section-title">Permessi per Piano — Chi Vede Cosa</h2>
+    <p class="section-desc">Cosa succede esattamente in ogni schermata per FREE, PREMIUM e VIP. Il dettaglio che conta.</p>
+  </div>
+
+  <!-- PIAZZA permissions -->
+  <h3 style="color:var(--purple-light); margin-bottom:1rem;">🗺️ In PIAZZA</h3>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-bottom:3rem;">
+    <div class="info-box" style="border-left:4px solid var(--text-muted);">
+      <h4 style="color:var(--text-muted);">FREE</h4>
+      <ul>
+        <li>Vede la mappa con zone</li>
+        <li>Vede il conteggio totale persone per zona</li>
+        <li>NON vede chi sono</li>
+        <li>NON vede genere</li>
+        <li>NON può inviare richieste (gratis)</li>
+        <li>Può comprare azioni con SWING</li>
+        <li>1 Caccia/settimana (se ha SWING)</li>
+      </ul>
+    </div>
+    <div class="info-box purple-box">
+      <h4 style="color:var(--purple-light);">PREMIUM</h4>
+      <ul>
+        <li>Tutto il FREE +</li>
+        <li>Vede il genere (M/F/Altro) per zona</li>
+        <li>15 interazioni al giorno</li>
+        <li>3 Cacce al Tesoro al giorno</li>
+        <li>Filtri avanzati</li>
+        <li>NON vede le emoji/interessi altrui</li>
+        <li>NON vede le percentuali</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box">
+      <h4 style="color:var(--gold);">VIP ⭐</h4>
+      <ul>
+        <li>Tutto il PREMIUM +</li>
+        <li>Vede % di compatibilità</li>
+        <li>Vede emoji/interessi degli altri</li>
+        <li>Vede composizione gruppi (M/F)</li>
+        <li>Cacce illimitate</li>
+        <li>Interazioni illimitate</li>
+        <li>Boost visibilità giornaliero</li>
+        <li>AI suggerisce il match ideale</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LOCALE permissions -->
+  <h3 style="color:var(--green); margin-bottom:1rem;">📍 In LOCALE</h3>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-bottom:3rem;">
+    <div class="info-box" style="border-left:4px solid var(--text-muted);">
+      <h4 style="color:var(--text-muted);">FREE</h4>
+      <ul>
+        <li>Vede il numero persone nel locale</li>
+        <li>NON vede chi sono / genere</li>
+        <li>Può comprare azioni con SWING</li>
+      </ul>
+    </div>
+    <div class="info-box purple-box">
+      <h4 style="color:var(--purple-light);">PREMIUM</h4>
+      <ul>
+        <li>Vede persone + genere</li>
+        <li>Invia richieste</li>
+        <li>Se accettata: foto subito visibile</li>
+        <li>Chat vocale + scritta</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box">
+      <h4 style="color:var(--gold);">VIP ⭐</h4>
+      <ul>
+        <li>Tutto PREMIUM +</li>
+        <li>Percentuali compatibilità</li>
+        <li>Emoji/interessi visibili</li>
+        <li>Radar avanzato</li>
+        <li>AI suggerisce con chi interagire</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Key insight -->
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto;">
+    <h4>🎯 La Logica "Disperato vs Informato"</h4>
+    <p style="margin-top:0.5rem;">
+      <strong>FREE:</strong> vai alla cieca. Sai che ci sono persone, ma non sai niente di loro.<br>
+      <strong>PREMIUM:</strong> sai il genere, ma non le preferenze. Stai un po' meglio, ma rischi ancora.<br>
+      <strong>VIP:</strong> sai tutto tranne le foto. Agisci informato.<br><br>
+      <strong>Nessun piano</strong> mostra le foto prima dell'interazione. Mai. L'aspetto fisico non è il driver del match — la compatibilità lo è. Le foto si sbloccano solo durante la Caccia (blur progressivo) o dopo accettazione in LOCALE.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 11. POST-MATCH ═══════════════════════ -->
+<div class="section" id="postmatch">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2 class="section-title">Post-Match — Dopo l'Incontro</h2>
+    <p class="section-desc">Cosa succede quando la Caccia al Tesoro finisce e vi siete incontrati? O quando un match LOCALE va a buon fine?</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Arrivo</span> Incontro avvenuto</div>
+      <div class="flow-detail">Entrambi confermano di essersi incontrati. Schermata celebrativa con compatibilità finale (SWINGOAL™ + trivia).</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Come è andata?</div>
+      <div class="flow-detail">
+        Schermata semplice con 3 opzioni (niente stelle o voti complessi):<br>
+        <strong>😊 Bene!</strong> — feedback positivo<br>
+        <strong>😐 Così così</strong> — neutro<br>
+        <strong>😔 Non il mio tipo</strong> — feedback negativo<br>
+        <em style="color:var(--text-muted)">L'altro utente NON vede il tuo feedback. Serve all'AI per migliorare i match futuri.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Vuoi restare in contatto?</div>
+      <div class="flow-detail">
+        Due opzioni:<br>
+        <strong>✓ Sì</strong> → la chat resta attiva nella sezione Messaggi. Potete continuare a scrivervi.<br>
+        <strong>✗ No</strong> → la chat viene archiviata. L'altro non lo sa (nessuna notifica di "ti ha bloccato").<br>
+        <em style="color:var(--text-muted)">Se entrambi dicono Sì: la conversazione si sblocca in chat libera (anche in PIAZZA).</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Sistema</span> Aggiornamenti automatici</div>
+      <div class="flow-detail">
+        <strong>SWING guadagnati:</strong> +2 SWING per caccia completata<br>
+        <strong>CASA aggiornata:</strong> pin viola aggiunto automaticamente nella zona dell'incontro<br>
+        <strong>Achievement:</strong> progresso verso badge (prima caccia, 5 cacce, 10 cacce...)<br>
+        <strong>AI migliorata:</strong> il feedback alimenta l'algoritmo per match futuri più precisi
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box gold-box" style="max-width:700px; margin:2rem auto;">
+    <h4>E se uno dei due non si presenta?</h4>
+    <ul>
+      <li>Se un utente non arriva entro il tempo limite → la caccia si chiude automaticamente</li>
+      <li>L'utente che è arrivato riceve i suoi SWING (+2) comunque</li>
+      <li>L'utente che non si è presentato riceve un avviso. Dopo 3 "no-show" → restrizione temporanea</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 12. SICUREZZA ═══════════════════════ -->
+<div class="section" id="sicurezza">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <h2 class="section-title">Sicurezza</h2>
+    <p class="section-desc">SOS, blocco utenti, segnalazioni. La sicurezza non è un'opzione, è integrata ovunque.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
+    <!-- SOS -->
+    <div class="info-box red-box">
+      <h4>🆘 Bottone SOS</h4>
+      <p style="margin-bottom:0.75rem;">Accessibile da ogni schermata durante una Caccia al Tesoro o un'interazione LOCALE. Sempre visibile, mai nascosto.</p>
+      <ul>
+        <li><strong>Tocco singolo:</strong> condividi la tua posizione GPS con un contatto fidato pre-impostato</li>
+        <li><strong>Tocco prolungato (3 sec):</strong> chiama direttamente il 112/113</li>
+        <li><strong>Notifica silenziosa:</strong> invia alert agli utenti SWINGLE vicini (entro 200m) che qualcuno ha bisogno di aiuto</li>
+        <li>La posizione viene registrata nel sistema per 24 ore (GDPR compliant)</li>
+      </ul>
+    </div>
+
+    <!-- Block/Report -->
+    <div class="info-box purple-box">
+      <h4>🚫 Blocca & Segnala</h4>
+      <p style="margin-bottom:0.75rem;">Disponibile su ogni profilo, in ogni momento, in ogni modalità.</p>
+      <ul>
+        <li><strong>Blocca:</strong> l'utente scompare dalla tua mappa/locale, non può più inviarti richieste, non sa di essere stato bloccato</li>
+        <li><strong>Segnala:</strong> scelta rapida del motivo (comportamento inappropriato, foto false, spam, molestie, altro)</li>
+        <li>Dopo 3 segnalazioni da utenti diversi → revisione automatica dal team</li>
+        <li>Segnalazioni gravi (molestie) → sospensione immediata in attesa di verifica</li>
+      </ul>
+    </div>
+
+    <!-- Safety tips -->
+    <div class="info-box green-box">
+      <h4>🛡️ Protezioni Integrate</h4>
+      <ul>
+        <li><strong>Punto di ritrovo verificato:</strong> le cacce portano sempre a luoghi pubblici, illuminati, frequentati</li>
+        <li><strong>Condividi il viaggio:</strong> prima di ogni caccia, popup "Vuoi condividere la tua posizione con un amico?"</li>
+        <li><strong>Verifica profilo:</strong> KYC light — selfie in tempo reale per badge "Verificato"</li>
+        <li><strong>CAPTCHA + Anti-bot:</strong> AI rileva pattern sospetti (troppi match, comportamento anomalo)</li>
+        <li><strong>Foto in blur progressivo:</strong> protegge dal catfishing perché l'utente vede la foto reale prima dell'incontro</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Where SOS appears -->
+  <div class="phone" style="max-width:400px; margin:2rem auto;">
+    <div class="phone-header">
+      <span class="phone-title">🗺️ Durante una Caccia al Tesoro</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="min-height:60px; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, rgba(139,92,246,0.05), rgba(59,130,246,0.05));">
+        <span style="color:var(--text-muted); font-size:0.85rem;">🗺️ Mappa navigazione + blur foto + trivia</span>
+      </div>
+      <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+        <div class="phone-element" style="flex:1; text-align:center; font-size:0.8rem;">💬 "Sto arrivando!"</div>
+        <div class="phone-element" style="flex:1; text-align:center; font-size:0.8rem;">💬 "Dove sei?"</div>
+      </div>
+      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:0.75rem;">
+        <div style="background:var(--red); color:white; padding:0.6rem 1.5rem; border-radius:99px; font-weight:700; font-size:0.85rem; box-shadow: 0 0 20px rgba(239,68,68,0.3);">🆘 SOS</div>
+        <div style="background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-muted); padding:0.6rem 1.5rem; border-radius:99px; font-size:0.85rem;">✗ Annulla caccia</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 13. ACHIEVEMENT ═══════════════════════ -->
+<div class="section" id="achievement">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <h2 class="section-title">Achievement & Livelli</h2>
+    <p class="section-desc">Come si guadagnano SWING gratis e si sbloccano badge. Gamification che premia l'uso reale, non lo spam.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1rem; margin-bottom:2rem;">
+    <div class="info-box" style="border-left:4px solid var(--green); text-align:center;">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🌱</div>
+      <h4>Livello 1 — Newbie</h4>
+      <p>Completa il profilo</p>
+      <div style="color:var(--green); font-weight:700; margin-top:0.5rem;">+5 SWING</div>
+    </div>
+    <div class="info-box" style="border-left:4px solid var(--blue); text-align:center;">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🔍</div>
+      <h4>Livello 2 — Explorer</h4>
+      <p>Completa la prima Caccia al Tesoro</p>
+      <div style="color:var(--green); font-weight:700; margin-top:0.5rem;">+5 SWING</div>
+    </div>
+    <div class="info-box" style="border-left:4px solid var(--purple); text-align:center;">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">⭐</div>
+      <h4>Livello 3 — Hunter</h4>
+      <p>Completa 5 Cacce al Tesoro</p>
+      <div style="color:var(--green); font-weight:700; margin-top:0.5rem;">+10 SWING</div>
+    </div>
+    <div class="info-box" style="border-left:4px solid var(--gold); text-align:center;">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">👑</div>
+      <h4>Livello 4 — Legend</h4>
+      <p>Completa 20 Cacce + 5 città diverse</p>
+      <div style="color:var(--green); font-weight:700; margin-top:0.5rem;">+20 SWING</div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--green); margin-bottom:1rem; text-align:center;">🪙 Tutti i Modi per Guadagnare SWING Gratis</h3>
+
+  <div style="max-width:600px; margin:0 auto;">
+    <div class="info-box green-box">
+      <h4>Azioni Quotidiane</h4>
+      <ul>
+        <li><strong>Primo match del giorno:</strong> +1 SWING</li>
+        <li><strong>Caccia completata:</strong> +2 SWING</li>
+        <li><strong>Richiesta accettata:</strong> +1 SWING</li>
+      </ul>
+    </div>
+    <div class="info-box purple-box" style="margin-top:1rem;">
+      <h4>Traguardi una tantum</h4>
+      <ul>
+        <li><strong>Profilo completato:</strong> +5 SWING</li>
+        <li><strong>Prima caccia:</strong> +5 SWING</li>
+        <li><strong>5 cacce completate:</strong> +10 SWING</li>
+        <li><strong>20 cacce + 5 città:</strong> +20 SWING</li>
+        <li><strong>Primo match in LOCALE:</strong> +3 SWING</li>
+        <li><strong>Aggiungi 5 viaggi in CASA:</strong> +3 SWING</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box" style="margin-top:1rem;">
+      <h4>Inclusi nel Piano</h4>
+      <ul>
+        <li><strong>PREMIUM:</strong> 22 SWING/mese automatici</li>
+        <li><strong>VIP:</strong> 64 SWING/mese automatici</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:2rem auto;">
+    <h4>📊 Dove vedo i miei Achievement?</h4>
+    <p>Nella sezione <strong>Messaggi → Attività</strong> trovi: badge sbloccati, SWING guadagnati, progresso verso il prossimo livello. Una barra di avanzamento mostra quanto manca al prossimo traguardo.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 14. FLUSSO LOCALE ═══════════════════════ -->
+<div class="section" id="flussolocale">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <h2 class="section-title">Flusso LOCALE — Step by Step</h2>
+    <p class="section-desc">Sei in un bar, ristorante o club. Come funziona l'interazione, passo dopo passo. Nessuna Caccia al Tesoro — siete già nello stesso posto.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Mappa</span> Switch su LOCALE</div>
+      <div class="flow-detail">L'utente tocca "LOCALE" nello switch in alto. La mappa si trasforma: mostra i locali partner/zone nelle vicinanze con il numero di persone attive in ciascuno.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Seleziona il locale dove sei</div>
+      <div class="flow-detail">
+        L'utente tocca il locale in cui si trova.<br>
+        <strong>📍 Primo uso LOCALE:</strong> il sistema chiede il permesso GPS preciso — "SWINGLE ha bisogno della tua posizione per verificare che sei nel locale". L'utente accetta una volta, poi dal secondo uso parte in automatico.<br>
+        Il GPS conferma che sei effettivamente nel locale (anti-fake). Si apre la schermata del locale.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Schermata</span> Dentro il locale</div>
+      <div class="flow-detail">
+        <strong>FREE:</strong> vede solo il numero totale di persone attive ("12 persone qui")<br>
+        <strong>PREMIUM:</strong> vede il genere — "5M · 7F" + può scorrere i profili (senza emoji/percentuali)<br>
+        <strong>VIP:</strong> vede tutto — percentuali di compatibilità, emoji/interessi, radar avanzato con posizione approssimativa, AI suggerisce "Questa persona è il tuo match migliore qui"
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Azione</span> Invia richiesta</div>
+      <div class="flow-detail">L'utente sceglie una persona e invia la richiesta. FREE: paga SWING. PREMIUM: inclusa nel piano (15/giorno). VIP: illimitate. La richiesta arriva nella sezione Messaggi → Richieste dell'altro.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Sistema</span> L'altro riceve la richiesta</div>
+      <div class="flow-detail">Push notification + badge rosso. La richiesta appare ordinata per AI (top match in cima). Scade dopo <strong>1 ora</strong> (siete nello stesso locale — ha senso che sia rapida).</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Accetta o Rifiuta?</div>
+      <div class="flow-detail">
+        ✓ <strong>Accetta</strong> → foto visibile SUBITO (nessun blur, nessuna caccia)<br>
+        ✗ <strong>Rifiuta</strong> → l'altro riceve un "non ora" generico
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Connessione</span> Chat aperta</div>
+      <div class="flow-detail">
+        Si apre la chat nella sezione Messaggi → Chat.<br>
+        <strong>Chat scritta:</strong> messaggi liberi (NO preimpostati come in PIAZZA)<br>
+        <strong>Chat vocale:</strong> note vocali disponibili<br>
+        La foto dell'altro è visibile. Potete organizzarvi per trovarvi nel locale.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Incontro</span> Vi trovate nel locale</div>
+      <div class="flow-detail">Siete già nello stesso posto — nessuna navigazione necessaria. Dopo l'incontro: stessa schermata Post-Match (feedback + "vuoi restare in contatto?"). Pin CASA aggiornato, SWING guadagnati, achievement aggiornati.</div>
+    </div>
+  </div>
+
+  <div class="info-box gold-box" style="max-width:700px; margin:2rem auto;">
+    <h4>Differenze chiave LOCALE vs PIAZZA</h4>
+    <ul>
+      <li><strong>Nessuna Caccia al Tesoro</strong> — siete già vicini, non serve navigazione</li>
+      <li><strong>Foto subito</strong> — dopo accettazione, nessun blur progressivo</li>
+      <li><strong>Chat libera</strong> — vocale + scritta, niente messaggi preimpostati</li>
+      <li><strong>Scadenza rapida</strong> — 1 ora (siete nel locale ORA, non domani)</li>
+      <li><strong>Verifica GPS</strong> — devi essere fisicamente nel locale per usare LOCALE</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:0 auto;">
+    <h4>🏗️ Architettura Ibrida: Google Backend + Apple Frontend</h4>
+    <p style="margin-bottom:0.75rem;">I locali in LOCALE non vengono cercati in tempo reale dall'utente. Il sistema funziona con un'architettura a due livelli che ottimizza i costi:</p>
+    <ul>
+      <li><strong>Backend (Google Places API):</strong> sincronizzazione periodica ogni 2-4 ore per città. Scarica bar, ristoranti, club con coordinate, orari, stato aperto/chiuso, e "Popular Times" (affollamento in tempo reale). Dati salvati nel database SWINGLE.</li>
+      <li><strong>Frontend (Apple MapKit):</strong> l'utente vede i locali su mappa Apple, completamente gratuita. Zero chiamate a Google per ogni apertura mappa. I dati vengono dal database interno, non da Google in diretta.</li>
+      <li><strong>Arricchimento SWINGLE:</strong> ogni locale mostra sia i dati Google (orari, affollamento generale) che i dati SWINGLE (persone attive nell'app, rating interno, badge "locale partner").</li>
+    </ul>
+    <p style="margin-top:0.75rem;"><strong>Costo stimato:</strong> ~8 chiamate Google/giorno per città × ~€0,03/chiamata = <strong>meno di €0,25/giorno per città</strong>. L'utente non genera costi — vede tutto su Apple MapKit gratis.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 15. RICHIESTE & SCADENZE ═══════════════════════ -->
+<div class="section" id="richieste">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <h2 class="section-title">Richieste — Scadenze & Cosa Vede Chi Riceve</h2>
+    <p class="section-desc">Ogni dettaglio su cosa succede quando mandi o ricevi una richiesta di match.</p>
+  </div>
+
+  <!-- Expiry -->
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>⏱️ Scadenza: 1 ora</h4>
+    <p>Ogni richiesta scade dopo <strong>1 ora</strong>. Se non viene accettata o rifiutata entro 60 minuti, scompare automaticamente. L'utente che ha inviato la richiesta riceve una notifica "La tua richiesta è scaduta". Nessun SWING perso — la scadenza non costa nulla.</p>
+  </div>
+
+  <!-- What the receiver sees -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--purple-light);">Cosa vede chi RICEVE una richiesta?</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; max-width:900px; margin:0 auto;">
+    <div class="info-box" style="border-left:4px solid var(--text-muted);">
+      <h4 style="color:var(--text-muted);">Ricevente FREE</h4>
+      <ul>
+        <li>Vede: "Hai ricevuto una richiesta"</li>
+        <li>Vede: zona di provenienza</li>
+        <li>NON vede: nickname, foto, emoji, %</li>
+        <li>Decisione alla cieca: Accetta / Rifiuta</li>
+        <li>Motivo: incentivo a passare a PREMIUM</li>
+      </ul>
+    </div>
+    <div class="info-box purple-box">
+      <h4 style="color:var(--purple-light);">Ricevente PREMIUM</h4>
+      <ul>
+        <li>Vede: nickname</li>
+        <li>Vede: zona di provenienza</li>
+        <li>Vede: genere (M/F/Altro)</li>
+        <li>Vede: singolo o gruppo</li>
+        <li>NON vede: emoji, %, foto</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box">
+      <h4 style="color:var(--gold);">Ricevente VIP</h4>
+      <ul>
+        <li>Vede: nickname</li>
+        <li>Vede: zona + genere + singolo/gruppo</li>
+        <li>Vede: <strong>% compatibilità</strong></li>
+        <li>Vede: <strong>emoji/interessi</strong> dell'altro</li>
+        <li>Vede: se gruppo → composizione M/F</li>
+        <li>NON vede: foto (mai prima dell'interazione)</li>
+        <li>⭐ AI evidenzia: "Top match consigliato"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- What the sender sees -->
+  <h3 style="text-align:center; margin:2.5rem 0 1.5rem; color:var(--green);">Cosa vede chi INVIA una richiesta?</h3>
+
+  <div class="info-box green-box" style="max-width:700px; margin:0 auto;">
+    <h4>Dopo l'invio</h4>
+    <ul>
+      <li><strong>Stato "In attesa"</strong> — nella sezione Messaggi → Richieste inviate</li>
+      <li><strong>Timer visibile:</strong> countdown 1 ora che scorre</li>
+      <li><strong>Se accettata:</strong> notifica push + la richiesta si trasforma in Caccia (PIAZZA) o Chat (LOCALE)</li>
+      <li><strong>Se rifiutata:</strong> notifica generica "Non ora" — nessun dettaglio, nessun nome</li>
+      <li><strong>Se scaduta:</strong> "La tua richiesta è scaduta" — nessun SWING perso</li>
+    </ul>
+  </div>
+
+  <!-- Phone mockup of received request -->
+  <div class="phone" style="max-width:400px; margin:2rem auto;">
+    <div class="phone-header">
+      <span class="phone-title">💬 Richiesta ricevuta (vista VIP)</span>
+      <span class="phone-badge badge-vip">VIP</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="border-left:3px solid var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">⭐ Top Match — Nickname123</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin:0.2rem 0;">📍 Zona Duomo · 🧑 Singolo · M</div>
+            <div style="font-size:0.8rem; color:var(--green); font-weight:600;">87% compatibile</div>
+            <div style="font-size:1.2rem; margin-top:0.3rem;">🔥 🌶️ 🏨 · 💪 ⚽ 🚴</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">⏱️ Scade tra 47 min</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.4rem;">
+            <div style="background:var(--green); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer;">✓</div>
+            <div style="background:var(--red); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer;">✗</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 16. RIAPERTURA APP ═══════════════════════ -->
+<div class="section" id="ritorno">
+  <div class="section-header">
+    <div class="section-num">16</div>
+    <h2 class="section-title">Riapertura App — Utente di Ritorno</h2>
+    <p class="section-desc">L'onboarding completo si fa solo la prima volta. Ecco cosa succede le volte dopo.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Splash</span> Logo SWINGLE (1 secondo)</div>
+      <div class="flow-detail">Ogni apertura inizia col logo. Breve, non invasivo.</div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Check</span> È un nuovo giorno?</div>
+      <div class="flow-detail">
+        <strong>Stesso giorno, stessa sessione:</strong> salta tutto → vai direttamente alla mappa.<br>
+        <strong>Nuovo giorno (o prima apertura della giornata):</strong> → mostra il check piedi/macchina.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Decisione</span> Oggi come sei? 🚶 o 🚗</div>
+      <div class="flow-detail">
+        La stessa schermata amichevole del primo accesso:<br>
+        🚶 "A piedi" · 🚗 "In macchina"<br>
+        <em style="color:var(--text-muted)">Pre-selezionata con la scelta del giorno precedente. Un tocco per confermare o cambiare.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Sistema</span> Aggiornamenti in arrivo</div>
+      <div class="flow-detail">
+        Se ci sono notifiche importanti, appaiono brevemente:<br>
+        • "3 nuove richieste" (badge su Messaggi)<br>
+        • "Hai guadagnato 2 SWING ieri" (toast in alto)<br>
+        • "Nuovo achievement sbloccato!" (popup opzionale)<br>
+        <em style="color:var(--text-muted)">Nessun popup bloccante — solo toast/badge non invasivi.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Arrivo</span> Atterraggio su MAPPA</div>
+      <div class="flow-detail">L'utente atterra sulla mappa, esattamente dove aveva lasciato l'app l'ultima volta (PIAZZA o LOCALE). Navbar, saldo SWING, tutto visibile. Pronto a partire.</div>
+    </div>
+  </div>
+
+  <div class="info-box purple-box" style="max-width:700px; margin:2rem auto;">
+    <h4>Riepilogo flusso di ritorno</h4>
+    <ul>
+      <li><strong>Stessa sessione / stesso giorno:</strong> Splash → Mappa (2 secondi)</li>
+      <li><strong>Nuovo giorno:</strong> Splash → Piedi/Macchina → Mappa (5 secondi)</li>
+      <li><strong>Dopo aggiornamento app:</strong> Splash → Eventuale "Novità" (1 slide skippabile) → Mappa</li>
+      <li><strong>Mai più:</strong> intro slides, registrazione, tutorial, completamento profilo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 17. SPOTIFY ═══════════════════════ -->
+<div class="section" id="spotify">
+  <div class="section-header">
+    <div class="section-num">17</div>
+    <h2 class="section-title">Spotify — Come e Quando Appare</h2>
+    <p class="section-desc">La musica arricchisce il profilo senza essere invasiva. Ecco quando l'altro vede le tue canzoni.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box purple-box">
+      <h4>🎵 Come si collega</h4>
+      <ul>
+        <li>Nel Profilo → Spotify → "Connetti"</li>
+        <li>L'utente sceglie fino a <strong>5 canzoni preferite</strong></li>
+        <li>Non si collega l'intero account — solo le canzoni scelte</li>
+        <li>Completamente opzionale — si può skippare</li>
+        <li>Modificabile in qualsiasi momento dal Profilo</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>👁️ Quando l'altro vede le tue canzoni</h4>
+      <ul>
+        <li><strong>Prima del match:</strong> MAI — nessuno vede le tue canzoni</li>
+        <li><strong>Durante la Caccia al Tesoro:</strong> come domanda trivia! "Vi piace la stessa musica?" → confronto canzoni con animazione → bonus/malus compatibilità</li>
+        <li><strong>Dopo il match (PIAZZA):</strong> nel profilo esteso, visibile nella chat</li>
+        <li><strong>Dopo accettazione (LOCALE):</strong> nel profilo esteso, visibile nella chat</li>
+        <li><strong>VIP extra:</strong> prima del match, l'AI usa la musica come segnale aggiuntivo per il calcolo compatibilità (non visibile, ma influenza il %)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mockup trivia music -->
+  <div class="phone" style="max-width:400px; margin:2rem auto;">
+    <div class="phone-header">
+      <span class="phone-title">🎯 Trivia — Durante la Caccia</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="text-align:center; background: linear-gradient(135deg, rgba(16,185,129,0.05), rgba(139,92,246,0.05));">
+        <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">Domanda Musicale</div>
+        <div style="font-size:1rem; font-weight:600; margin-bottom:1rem;">Vi piace la stessa musica?</div>
+        <div style="display:flex; justify-content:center; gap:1.5rem; align-items:center;">
+          <div style="text-align:center;">
+            <div style="font-size:0.7rem; color:var(--text-muted);">Tu</div>
+            <div style="background:var(--bg-elevated); padding:0.5rem 0.75rem; border-radius:8px; margin-top:0.3rem; font-size:0.8rem;">🎵 Blinding Lights</div>
+          </div>
+          <div style="font-size:1.5rem;">🤝</div>
+          <div style="text-align:center;">
+            <div style="font-size:0.7rem; color:var(--text-muted);">L'altro/a</div>
+            <div style="background:var(--bg-elevated); padding:0.5rem 0.75rem; border-radius:8px; margin-top:0.3rem; font-size:0.8rem;">🎵 Save Your Tears</div>
+          </div>
+        </div>
+        <div style="color:var(--green); font-weight:700; margin-top:1rem; font-size:0.9rem;">Stesso artista! +3% compatibilità 🎶</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box green-box" style="max-width:700px; margin:2rem auto;">
+    <h4>Perché questa logica?</h4>
+    <p>La musica è un icebreaker naturale. Non la mostri prima del match (per non influenzare la decisione), ma la usi durante la Caccia come elemento di scoperta e gioco. Se scopri che ascoltate lo stesso artista mentre cammini verso il punto di ritrovo, l'eccitazione cresce. È un dettaglio che trasforma il percorso in un'esperienza.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 18. PRIVACY & GDPR ═══════════════════════ -->
+<div class="section" id="privacy">
+  <div class="section-header">
+    <div class="section-num">18</div>
+    <h2 class="section-title">Privacy & GDPR</h2>
+    <p class="section-desc">Dove accetta i termini, come gestisce i dati, cosa succede se cancella l'account. Obbligatorio per legge e per fiducia.</p>
+  </div>
+
+  <div class="flow" style="margin-bottom:2rem;">
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">Prima della registrazione</span> GDPR — Primo step assoluto</div>
+      <div class="flow-detail">
+        Dopo le intro slides e <strong>PRIMA di qualsiasi dato personale</strong>, l'utente deve accettare:<br>
+        <strong>1.</strong> Termini e Condizioni (link leggibile, non popup infinito)<br>
+        <strong>2.</strong> Informativa Privacy (GDPR Art. 13 — cosa raccogliamo, perché, per quanto)<br>
+        <strong>3.</strong> Consenso marketing — <em>opzionale</em> (email/notifiche promozionali)<br><br>
+        <strong>⚠️ Nessun accesso alla geolocalizzazione in questa fase.</strong> La mappa funziona con posizione approssimativa. Il GPS preciso 1:1 viene richiesto solo al primo uso di Caccia al Tesoro o LOCALE, poi parte in automatico.
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box purple-box">
+      <h4>⚙️ Gestione Dati (nel Profilo → Impostazioni)</h4>
+      <ul>
+        <li><strong>Scarica i miei dati:</strong> export completo in formato JSON/PDF (GDPR Art. 20 — portabilità)</li>
+        <li><strong>Cancella il mio account:</strong> elimina tutto entro 30 giorni. Irreversibile. Popup conferma con "Sei sicuro? Perderai tutti i SWING, match e dati."</li>
+        <li><strong>Gestisci consensi:</strong> toggle per notifiche push, email marketing, condivisione dati anonimizzati</li>
+        <li><strong>Rivedi T&C e Privacy:</strong> sempre accessibili, con data ultimo aggiornamento</li>
+      </ul>
+    </div>
+
+    <div class="info-box green-box">
+      <h4>🔒 Cosa raccogliamo e perché</h4>
+      <ul>
+        <li><strong>Posizione GPS precisa:</strong> richiesta SOLO alla prima Caccia al Tesoro o primo uso LOCALE. Poi automatica. Usata per navigazione e verifica locale. Cancellata dopo 24h (solo coordinate, no indirizzo). La mappa base usa posizione approssimativa (zona/città).</li>
+        <li><strong>Telefono:</strong> per OTP verifica → hash, mai in chiaro</li>
+        <li><strong>Foto:</strong> per profilo → eliminate alla cancellazione account</li>
+        <li><strong>Emoji/Blocchi:</strong> per matching SWINGOAL™ → anonimizzati per statistiche aggregate</li>
+        <li><strong>Spotify:</strong> solo le canzoni scelte → nessun accesso all'account</li>
+        <li><strong>Chat:</strong> crittografate end-to-end → eliminate dopo 90 giorni di inattività</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🛡️ Misure di Protezione</h4>
+      <ul>
+        <li><strong>DPO esterno:</strong> obbligatorio, ~€200/mese (vedi budget)</li>
+        <li><strong>Server EU:</strong> Hetzner data center Germania/Finlandia (GDPR nativo)</li>
+        <li><strong>Crittografia:</strong> TLS 1.3 in transito, AES-256 a riposo</li>
+        <li><strong>Nessuna vendita dati:</strong> mai. A nessuno. Per nessun motivo.</li>
+        <li><strong>Minori:</strong> verifica età ≥18 in fase di registrazione. Se rilevato minore → account sospeso</li>
+        <li><strong>Data breach:</strong> notifica Garante entro 72h + notifica utenti</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box red-box" style="max-width:700px; margin:2rem auto;">
+    <h4>⚠️ Cancellazione Account — Cosa succede</h4>
+    <ul>
+      <li>L'utente clicca "Cancella account" nel Profilo → Impostazioni</li>
+      <li>Popup: "Sei sicuro? Perderai tutti i SWING, match, chat e dati. Questa azione è irreversibile."</li>
+      <li>Conferma con OTP (per evitare cancellazioni accidentali)</li>
+      <li>Account disattivato immediatamente (non più visibile ad altri)</li>
+      <li>Dati eliminati definitivamente entro 30 giorni</li>
+      <li>SWING acquistati NON rimborsati (come da T&C)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 19. COLD START ═══════════════════════ -->
+<div class="section" id="coldstart">
+  <div class="section-header">
+    <div class="section-num">19</div>
+    <h2 class="section-title">Cold Start — Strategia Lancio Day 1</h2>
+    <p class="section-desc">Il problema più grande di ogni app social: la mappa è vuota al lancio. Come la riempiamo prima che gli utenti scappino?</p>
+  </div>
+
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>⚠️ Il Problema</h4>
+    <p>Utente scarica SWINGLE. Apre la mappa. Vede 0 persone in tutte le zone. Chiude l'app. Non torna. Questo è il "cold start problem" — il killer #1 delle app social.</p>
+  </div>
+
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--green);">La Strategia a 4 Fasi</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto;">
+    <div class="info-box green-box">
+      <h4>Fase A — Pre-lancio (4 settimane prima)</h4>
+      <ul>
+        <li><strong>Waitlist con contatore:</strong> landing page "SWINGLE arriva a Firenze" con countdown e iscrizione email/telefono</li>
+        <li><strong>Micro-influencer locali:</strong> 10-15 influencer fiorentini (5k-20k follower) con accesso anticipato e contenuti "dietro le quinte"</li>
+        <li><strong>Teaser sui social:</strong> "Cosa succederebbe se le emoji potessero farti incontrare qualcuno?" — video brevi, mistero, curiosità</li>
+        <li><strong>Target:</strong> minimo 500 pre-iscritti prima del Day 1</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>Fase B — Launch Event (Day 1)</h4>
+      <ul>
+        <li><strong>Evento fisico a Firenze:</strong> serata di lancio in 2-3 locali partner (Santa Croce, Santo Spirito, Duomo)</li>
+        <li><strong>Tutti gli iscritti alla waitlist ricevono:</strong> notifica "SWINGLE è LIVE! Apri l'app e parti per la tua prima Caccia" + bonus 20 SWING gratis</li>
+        <li><strong>Le prime cacce al tesoro guidate:</strong> percorsi tra i locali partner, premi reali (drink offerto, sconto)</li>
+        <li><strong>Fotografi/content creator</strong> che documentano le prime cacce per social proof</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>Fase C — Prima Settimana</h4>
+      <ul>
+        <li><strong>Bonus aggressivo "Invita un amico":</strong> +10 SWING per ogni amico che si registra e completa il profilo</li>
+        <li><strong>"Seed users" volontari:</strong> i 50 beta tester pre-lancio restano attivi nelle zone strategiche per dare l'impressione di attività</li>
+        <li><strong>Promozione in 3 zone calde:</strong> concentrare tutto su Santa Croce, Santo Spirito e zona Duomo — meglio 3 zone piene che 15 vuote</li>
+        <li><strong>Notifica "zona calda":</strong> "Santo Spirito è on fire! 23 persone attive ora" → crea urgenza</li>
+      </ul>
+    </div>
+
+    <div class="info-box" style="border-left:4px solid var(--blue);">
+      <h4>Fase D — Primo Mese</h4>
+      <ul>
+        <li><strong>Partnership universitaria:</strong> UniFi, Polimoda, IED — distribuzione codici sconto/SWING gratis nelle aule</li>
+        <li><strong>Challenge settimanali:</strong> "Chi completa più cacce questa settimana vince 100 SWING" → leaderboard nella sezione Attività</li>
+        <li><strong>Espansione graduale zone:</strong> da 3 a 6 a 10 zone man mano che gli utenti crescono</li>
+        <li><strong>Obiettivo mese 1:</strong> 2.000 utenti registrati, 500 attivi/settimana</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--pink); max-width:700px; margin:2rem auto;">
+    <h4>💡 Regola d'oro: concentra, non espandere</h4>
+    <p>Meglio 200 persone tutte nella stessa zona che 2.000 sparse in 50 zone vuote. Al lancio: poche zone, molta densità. L'espansione viene dopo, quando la densità è stabile.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 20. PROIEZIONI RICAVI ═══════════════════════ -->
+<div class="section" id="ricavi">
+  <div class="section-header">
+    <div class="section-num">20</div>
+    <h2 class="section-title">Proiezioni di Ricavo</h2>
+    <p class="section-desc">Stime conservative basate su tassi di conversione di mercato. Non promesse — scenari per orientare le decisioni.</p>
+  </div>
+
+  <div class="info-box gold-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>📊 Premesse</h4>
+    <ul>
+      <li>Conversione FREE → PREMIUM: <strong>5-8%</strong> (media settore dating: 5-15%)</li>
+      <li>Conversione FREE → VIP: <strong>2-4%</strong></li>
+      <li>Acquisto SWING medio per utente attivo: <strong>€3-5/mese</strong></li>
+      <li>Retention a 30 giorni: <strong>25-35%</strong> (media dating: 20-40%)</li>
+    </ul>
+  </div>
+
+  <table class="compare-table" style="max-width:800px; margin:0 auto;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Metrica</th>
+        <th>Mese 6</th>
+        <th>Mese 9</th>
+        <th>Mese 12</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Utenti registrati</td><td>2.000</td><td>5.000</td><td>12.000</td></tr>
+      <tr><td>Utenti attivi/mese (MAU)</td><td>600</td><td>1.750</td><td>4.200</td></tr>
+      <tr><td>Abbonati PREMIUM (6%)</td><td>36</td><td>105</td><td>252</td></tr>
+      <tr><td>Abbonati VIP (3%)</td><td>18</td><td>53</td><td>126</td></tr>
+      <tr><td>Ricavo lordo abbonamenti/mese</td><td>€1.638</td><td>€4.794</td><td>€11.473</td></tr>
+      <tr style="color:var(--red);"><td>- Apple/Google Tax (~20%)</td><td>-€328</td><td>-€959</td><td>-€2.295</td></tr>
+      <tr><td>Ricavo lordo SWING Token/mese</td><td>€1.200</td><td>€3.500</td><td>€8.400</td></tr>
+      <tr style="color:var(--red);"><td>- Apple/Google Tax (~20%)</td><td>-€240</td><td>-€700</td><td>-€1.680</td></tr>
+      <tr style="font-weight:700;"><td>RICAVO NETTO TOTALE/MESE</td><td style="color:var(--green);">€2.270</td><td style="color:var(--green);">€6.635</td><td style="color:var(--green);">€15.898</td></tr>
+      <tr style="color:var(--red);"><td>- Costi ricorrenti/mese</td><td>-€400</td><td>-€481</td><td>-€718</td></tr>
+      <tr style="font-weight:700;"><td>PROFITTO NETTO/MESE</td><td style="color:var(--gold);">€1.870</td><td style="color:var(--gold);">€6.154</td><td style="color:var(--gold);">€15.180</td></tr>
+      <tr style="font-weight:700;"><td>Profitto cumulativo</td><td>€5.600</td><td>€24.000</td><td style="color:var(--gold);">€68.000+</td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-box green-box" style="max-width:700px; margin:2rem auto;">
+    <h4>💰 Break-even stimato</h4>
+    <p>Con costi ricorrenti di ~€400-510/mese e investimento iniziale di €80.000, il break-even cumulativo si raggiunge tra il <strong>mese 12 e il mese 15</strong> nello scenario conservativo (al netto della Apple/Google Tax ~20%). L'espansione ad altre città (Roma, Milano) accelera significativamente questo timeline.</p>
+    <p style="margin-top:0.5rem; color:var(--text-muted); font-size:0.85rem;"><em>⚠️ I ricavi sono calcolati al NETTO della commissione Apple/Google (~20%). I costi ricorrenti includono tutte le nuove voci (Photo Moderation AI, Google Places API, DPIA, AI Support).</em></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 21. COMPETITOR ═══════════════════════ -->
+<div class="section" id="competitor">
+  <div class="section-header">
+    <div class="section-num">21</div>
+    <h2 class="section-title">Analisi Competitiva</h2>
+    <p class="section-desc">SWINGLE vs le app di dating principali. Perché siamo diversi in 30 secondi.</p>
+  </div>
+
+  <div style="overflow-x:auto;">
+  <table class="compare-table" style="max-width:900px; margin:0 auto;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Funzionalità</th>
+        <th>SWINGLE</th>
+        <th>Tinder</th>
+        <th>Bumble</th>
+        <th>Hinge</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Matching basato su</td><td style="color:var(--gold); font-weight:600;">Emoji (SWINGOAL™)</td><td>Foto + bio</td><td>Foto + bio</td><td>Prompt + foto</td></tr>
+      <tr><td>Brevetto algoritmo</td><td class="check">✓ Depositato</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td>Incontro fisico garantito</td><td class="check">✓ Caccia al Tesoro</td><td class="cross">✗ Solo chat</td><td class="cross">✗ Solo chat</td><td class="cross">✗ Solo chat</td></tr>
+      <tr><td>Foto visibili prima del match</td><td style="color:var(--gold); font-weight:600;">MAI (blur)</td><td class="check">✓ Sempre</td><td class="check">✓ Sempre</td><td class="check">✓ Sempre</td></tr>
+      <tr><td>Modalità gruppo</td><td class="check">✓ Nativa</td><td class="cross">✗</td><td class="limited">BFF mode</td><td class="cross">✗</td></tr>
+      <tr><td>Mappa geolocalizzata</td><td class="check">✓ Cuore dell'app</td><td class="limited">Passport</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td>Proximity nei locali</td><td class="check">✓ LOCALE</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td>Diario viaggi personale</td><td class="check">✓ CASA</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td>AI Optimizer profilo</td><td class="check">✓ Tempo reale</td><td class="limited">AI foto</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td>Swipe infinito</td><td style="color:var(--gold);">NO (by design)</td><td class="check">✓</td><td class="check">✓</td><td class="limited">Limitato</td></tr>
+      <tr><td>SOS integrato</td><td class="check">✓ 112 + GPS</td><td class="limited">Noonlight</td><td class="limited">Safety Center</td><td class="cross">✗</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="info-box purple-box" style="max-width:700px; margin:2rem auto;">
+    <h4>🎯 Posizionamento in una frase</h4>
+    <p style="font-size:1.1rem; font-weight:600; color:var(--text);">"Tinder ti fa swipare. SWINGLE ti fa incontrare."</p>
+    <p style="margin-top:0.5rem;">Le altre app monetizzano il tempo che passi a chattare. SWINGLE monetizza il valore dell'incontro reale. Meno tempo nell'app = più soddisfazione = più retention = più revenue.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 22. OFFLINE ═══════════════════════ -->
+<div class="section" id="offline">
+  <div class="section-header">
+    <div class="section-num">22</div>
+    <h2 class="section-title">Gestione Offline & Perdita Connessione</h2>
+    <p class="section-desc">Cosa succede quando il segnale cade durante una Caccia al Tesoro o in LOCALE.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box red-box">
+      <h4>🚶 Durante una Caccia al Tesoro</h4>
+      <ul>
+        <li><strong>Perdita GPS:</strong> l'app mostra "Segnale perso — riconnessione in corso..." con spinner</li>
+        <li><strong>Timer di attesa:</strong> 3 minuti. Se il GPS torna: la caccia riprende esattamente da dove era</li>
+        <li><strong>Se supera 3 minuti:</strong> l'altro utente riceve "Il tuo match ha problemi di connessione. Vuoi aspettare o annullare?"</li>
+        <li><strong>Se supera 10 minuti:</strong> caccia sospesa automaticamente. Entrambi ricevono una notifica. Nessun SWING perso.</li>
+        <li><strong>La navigazione offline:</strong> Apple/Google Maps funziona offline se l'utente ha scaricato la mappa della zona. Il percorso resta visibile.</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>📍 In LOCALE</h4>
+      <ul>
+        <li><strong>Perdita connessione:</strong> la lista persone si congela sullo stato precedente con avviso "Offline — dati non aggiornati"</li>
+        <li><strong>Chat:</strong> i messaggi scritti offline vengono inviati quando torna la connessione (come WhatsApp)</li>
+        <li><strong>Richieste inviate offline:</strong> messe in coda e inviate al ritorno online</li>
+        <li><strong>Nessuna richiesta ricevuta offline:</strong> vengono visualizzate al ritorno online (se non scadute)</li>
+      </ul>
+    </div>
+
+    <div class="info-box green-box">
+      <h4>🗺️ Mappa generale</h4>
+      <ul>
+        <li><strong>Senza connessione:</strong> l'app mostra l'ultima mappa caricata con avviso "Ultimo aggiornamento: X minuti fa"</li>
+        <li><strong>Cache intelligente:</strong> le zone e i conteggi recenti sono salvati localmente</li>
+        <li><strong>Al ritorno online:</strong> aggiornamento automatico senza che l'utente faccia nulla</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 23. RAGGIO E VISIBILITÀ ═══════════════════════ -->
+<div class="section" id="zone">
+  <div class="section-header">
+    <div class="section-num">23</div>
+    <h2 class="section-title">Raggio, Visibilità e Zone</h2>
+    <p class="section-desc">La regola fondamentale: vedi TUTTI sempre, interagisci in base alla distanza reale. Le zone sono magneti visivi, non gabbie.</p>
+  </div>
+
+  <!-- THE RULE -->
+  <div class="info-box" style="border-left:4px solid var(--gold); max-width:700px; margin:0 auto 2rem; background:linear-gradient(135deg, rgba(245,158,11,0.05), var(--bg-card));">
+    <h4 style="font-size:1.2rem; color:var(--gold);">⭐ La Regola Unica</h4>
+    <p style="font-size:1.05rem; margin-top:0.5rem;">La mappa la vedi SEMPRE, da ovunque — casa, treno, ufficio, divano. <strong>Tutti gli utenti sono visibili a tutti</strong>, indipendentemente dalla distanza o dalla modalità (piedi/macchina). L'AI ordina i profili per <strong>affinità + distanza</strong> combinati. La modalità piedi/macchina suggerisce COME raggiungere il match, non CHI puoi vedere.</p>
+  </div>
+
+  <!-- THREE PILLARS -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>👁️ VEDERE = da ovunque, sempre</h4>
+      <ul>
+        <li>Apri l'app da casa, dal treno, dal bagno — vedi la mappa con tutte le zone e tutte le persone</li>
+        <li>Vedi sia persone a piedi che in macchina (indipendentemente dalla tua modalità)</li>
+        <li>Le zone mostrano il conteggio totale: "Santo Spirito: 23 persone" → crea motivazione per uscire</li>
+        <li>La mappa da casa è come guardare una vetrina: vedi tutto, ti motivi, esci</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>🎯 INTERAGIRE = basato sulla distanza reale</h4>
+      <ul>
+        <li><strong>A piedi:</strong> puoi mandare richieste a chiunque entro 3-5 km dalla tua posizione</li>
+        <li><strong>In macchina:</strong> puoi mandare richieste a chiunque entro 15-20 km</li>
+        <li><strong>Troppo lontano?</strong> L'app non blocca — suggerisce: "Avvicinati o passa a modalità macchina!"</li>
+        <li><strong>Pochi utenti?</strong> Il raggio si espande automaticamente finché non trova minimo 5-10 profili da mostrare. Con pochi utenti non si fa gli schizzinosi sulla distanza</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🔀 CROSS-MODE = piedi vede macchina e viceversa</h4>
+      <ul>
+        <li>Sei in macchina a casa: vedi persone a piedi in centro</li>
+        <li>L'app dice: "Questa persona è a piedi in zona Duomo. Per matchare, avvicinati e passa a modalità piedi!"</li>
+        <li>Sei a piedi e vedi un match perfetto a 8km: "Match al 95% a 8km. Prendi la macchina?"</li>
+        <li>La modalità non è un muro — è un suggerimento su come raggiungersi</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AI RANKING -->
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:0 auto 2rem;">
+    <h4>🧠 AI Ranking: Affinità + Distanza</h4>
+    <p style="margin-bottom:0.75rem;">L'AI ordina TUTTI i profili visibili con un peso combinato:</p>
+    <ul>
+      <li><strong>Match perfetto (95%) a 8km</strong> → ranked PIÙ alto del match mediocre (40%) a 500m</li>
+      <li><strong>La distanza riduce il ranking</strong> ma non elimina mai il profilo — l'utente decide</li>
+      <li><strong>Con pochi utenti</strong> (città nuova, orari morti): il peso della distanza cala, l'affinità conta di più</li>
+      <li><strong>Con molti utenti</strong> (sabato sera centro Firenze): la distanza pesa di più perché ci sono alternative vicine</li>
+    </ul>
+    <p style="margin-top:0.75rem; color:var(--text-muted); font-size:0.85rem;"><em>Formula semplificata: Score = (Affinità × 0.7) + (Prossimità × 0.3) — i pesi si adattano dinamicamente alla densità della zona.</em></p>
+  </div>
+
+  <!-- CONCRETE EXAMPLES -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--purple-light);">📍 Esempi Concreti — Firenze</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box" style="border-left:3px solid var(--green);">
+      <h4 style="font-size:0.9rem;">🚶 A piedi, in centro</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Sei in Santa Croce, match al Duomo (1.3km). Punto di ritrovo: Piazza Signoria (650m ciascuno). ✓ Perfetto.</p>
+    </div>
+    <div class="info-box" style="border-left:3px solid var(--green);">
+      <h4 style="font-size:0.9rem;">🚶 A piedi, più distante</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Sei a Campo di Marte, match in Santo Spirito (3.5km). Punto di ritrovo: Ponte Vecchio (1.7km ciascuno). Fattibile.</p>
+    </div>
+    <div class="info-box" style="border-left:3px solid var(--gold);">
+      <h4 style="font-size:0.9rem;">🚶 A piedi, da casa (troppo lontano)</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Sei a Scandicci (6km). A piedi non raggiungi → "Avvicinati o passa a macchina!" Motivazione per uscire.</p>
+    </div>
+    <div class="info-box" style="border-left:3px solid var(--green);">
+      <h4 style="font-size:0.9rem;">🚗 In macchina, da casa</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Sei a Scandicci, match al Duomo (6km). Punto di ritrovo: Cascine (3km ciascuno, 8 min in auto). ✓ Perfetto.</p>
+    </div>
+    <div class="info-box" style="border-left:3px solid var(--green);">
+      <h4 style="font-size:0.9rem;">🚗 Città grande — Roma</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Trastevere → EUR (10km). Punto di ritrovo: Circo Massimo (5km ciascuno, 15 min in auto). ✓ Funziona.</p>
+    </div>
+    <div class="info-box" style="border-left:3px solid var(--purple);">
+      <h4 style="font-size:0.9rem;">🔀 Cross-mode</h4>
+      <p style="font-size:0.85rem; color:var(--text-secondary);">Sei in macchina, vedi un match a piedi in centro. L'app dice: "Per matchare, avvicinati e passa a piedi!"</p>
+    </div>
+  </div>
+
+  <!-- ZONES AS HEATMAP -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--gold);">🗺️ Le Zone: Magneti Visivi, Non Gabbie</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box purple-box">
+      <h4>📐 Struttura visiva</h4>
+      <ul>
+        <li><strong>Griglia esagonale (hex grid):</strong> la città è divisa in esagoni regolari senza sovrapposizioni</li>
+        <li><strong>Dimensione:</strong> ~500m di raggio per zone pedonali, ~2km per zone auto</li>
+        <li><strong>Nomi:</strong> ogni zona ha il nome del quartiere (Duomo, Santa Croce, ecc)</li>
+        <li><strong>Colore intensità:</strong> heatmap — freddo (poche persone) → caldo (molte persone)</li>
+        <li><strong>L'app ti "ancora" alla piazza più vicina</strong> — se sei a 400m da Santo Spirito, sei "in zona Santo Spirito"</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🔧 Setup per nuova città</h4>
+      <ul>
+        <li><strong>Step 1:</strong> definire il perimetro della città</li>
+        <li><strong>Step 2:</strong> generare la griglia esagonale (algoritmo automatico)</li>
+        <li><strong>Step 3:</strong> assegnare nomi zone (manuale, 1-2 ore)</li>
+        <li><strong>Step 4:</strong> sincronizzare locali LOCALE (Google Places API)</li>
+        <li><strong>Step 5:</strong> attivare — tempo totale: 1 giorno lavorativo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 24. NOTIFICHE PUSH ═══════════════════════ -->
+<div class="section" id="push">
+  <div class="section-header">
+    <div class="section-num">24</div>
+    <h2 class="section-title">Notifiche Push — Lista Completa</h2>
+    <p class="section-desc">Ogni notifica che il sistema invia, quando, e se l'utente può disattivarla.</p>
+  </div>
+
+  <div style="overflow-x:auto; max-width:900px; margin:0 auto;">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Evento</th>
+        <th>Testo notifica</th>
+        <th>Disattivabile?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Richiesta match ricevuta</td><td>"Qualcuno vuole conoscerti! Apri le Richieste"</td><td class="cross">No (core)</td></tr>
+      <tr><td>Richiesta accettata</td><td>"Match! La tua Caccia al Tesoro sta per iniziare 🎯"</td><td class="cross">No (core)</td></tr>
+      <tr><td>Richiesta rifiutata</td><td>"Non ora — riprova con qualcun altro!"</td><td class="check">Sì</td></tr>
+      <tr><td>Richiesta scaduta (1h)</td><td>"La tua richiesta è scaduta"</td><td class="check">Sì</td></tr>
+      <tr><td>Caccia: foto sbloccata</td><td>"La foto si sta svelando... curiosa/o? 👀"</td><td class="cross">No (core)</td></tr>
+      <tr><td>Caccia: trivia disponibile</td><td>"Nuova domanda trivia! Rispondi per aumentare il match"</td><td class="check">Sì</td></tr>
+      <tr><td>Caccia: l'altro è vicino</td><td>"Il tuo match è quasi arrivato! 📍"</td><td class="cross">No (core)</td></tr>
+      <tr><td>Caccia: no-show dell'altro</td><td>"Il tuo match non si è presentato. +2 SWING per te."</td><td class="cross">No (core)</td></tr>
+      <tr><td>Connessione persa (3 min)</td><td>"Il tuo match ha problemi di connessione. Aspetta o annulla."</td><td class="cross">No (core)</td></tr>
+      <tr><td>Messaggio LOCALE ricevuto</td><td>"Nuovo messaggio nella chat!"</td><td class="check">Sì</td></tr>
+      <tr><td>SWING guadagnati</td><td>"+2 SWING! Caccia completata 🎉"</td><td class="check">Sì</td></tr>
+      <tr><td>Achievement sbloccato</td><td>"Nuovo badge: Explorer! 🔍"</td><td class="check">Sì</td></tr>
+      <tr><td>Zona calda</td><td>"Santo Spirito è on fire! 23 persone attive ora 🔥"</td><td class="check">Sì</td></tr>
+      <tr><td>SWING in esaurimento</td><td>"Solo 3 SWING rimasti. Ricarica per non perdere opportunità!"</td><td class="check">Sì</td></tr>
+      <tr><td>SOS attivato da utente vicino</td><td>"Un utente SWINGLE vicino a te ha bisogno di aiuto 🆘"</td><td class="cross">No (safety)</td></tr>
+      <tr><td>Invita amico: si è registrato</td><td>"Il tuo amico si è iscritto! +10 SWING per te 🎁"</td><td class="check">Sì</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="info-box purple-box" style="max-width:700px; margin:2rem auto;">
+    <h4>⚙️ Gestione nel Profilo → Impostazioni → Notifiche</h4>
+    <p>L'utente può disattivare le notifiche "Sì" singolarmente. Le notifiche "No (core)" e "No (safety)" non sono disattivabili perché essenziali per il funzionamento dell'app e la sicurezza.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 25. MULTI-LINGUA ═══════════════════════ -->
+<div class="section" id="lingua">
+  <div class="section-header">
+    <div class="section-num">25</div>
+    <h2 class="section-title">Multi-lingua</h2>
+    <p class="section-desc">L'app parte in italiano, ma Firenze è piena di turisti. Ecco la strategia linguistica.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box green-box">
+      <h4>🚀 Lancio (Mese 0)</h4>
+      <ul>
+        <li><strong>Italiano</strong> — lingua principale</li>
+        <li><strong>Inglese</strong> — disponibile al lancio (turisti, Erasmus, expat)</li>
+        <li>La lingua si seleziona automaticamente in base al telefono</li>
+        <li>Modificabile in Profilo → Impostazioni → Lingua</li>
+      </ul>
+    </div>
+    <div class="info-box purple-box">
+      <h4>📈 Espansione (Mese 6-12)</h4>
+      <ul>
+        <li><strong>Spagnolo</strong> — per espansione Spagna/LatAm</li>
+        <li><strong>Francese</strong> — per espansione Francia</li>
+        <li><strong>Tedesco</strong> — per espansione DACH</li>
+        <li>Le emoji sono universali: l'algoritmo SWINGOAL™ funziona in qualsiasi lingua senza modifiche</li>
+      </ul>
+    </div>
+    <div class="info-box gold-box">
+      <h4>💡 Vantaggio SWINGLE</h4>
+      <p>Il matching è basato su emoji, non su testo. Due persone che non parlano la stessa lingua possono matchare perfettamente. La caccia al tesoro funziona con navigazione GPS (non serve parlare). I messaggi preimpostati possono essere tradotti automaticamente. SWINGLE è intrinsecamente multilingua per design.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 26. PRIMO ASSAGGIO ═══════════════════════ -->
+<div class="section" id="assaggio">
+  <div class="section-header">
+    <div class="section-num">26</div>
+    <h2 class="section-title">Primo Assaggio Gratis</h2>
+    <p class="section-desc">L'utente FREE non deve sentirsi inutile. Ecco cosa gli diamo per farlo restare e convertire.</p>
+  </div>
+
+  <div class="flow" style="max-width:600px; margin:0 auto;">
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Registrazione</span> Benvenuto!</div>
+      <div class="flow-detail">
+        L'utente completa il profilo e riceve subito:<br>
+        <strong style="color:var(--gold); font-size:1.2rem;">+5 SWING gratis</strong><br>
+        <em style="color:var(--text-muted)">Sufficienti per: 1 profilo svelato + qualche messaggio premium OPPURE quasi 1 sessione AI Optimizer.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-screen">Prima esperienza</span> Guidata dall'app</div>
+      <div class="flow-detail">
+        Il sistema suggerisce immediatamente un'azione:<br>
+        <strong>"Hai 5 SWING! Vuoi provare la tua prima Caccia al Tesoro?"</strong><br>
+        Con un pulsante prominente. L'utente sente subito il valore.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-decision">Hook</span> La trappola del valore</div>
+      <div class="flow-detail">
+        Dopo la prima Caccia (che può essere gratis con i 5 SWING):<br>
+        • L'utente ha provato il brivido della caccia e dell'incontro<br>
+        • I 5 SWING sono finiti<br>
+        • Per ripetere l'esperienza: compra SWING o abbonati<br>
+        • L'utente guadagna +2 SWING completando la caccia → resta con 0-2 SWING → non abbastanza per un'altra caccia → conversione
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--pink); max-width:700px; margin:2rem auto;">
+    <h4>🧠 La psicologia</h4>
+    <p>Il primo assaggio deve essere <strong>abbastanza buono da volerne ancora, ma non abbastanza da non pagare mai</strong>. 5 SWING = un'esperienza completa. 0 SWING dopo = bisogno di ricaricare. Il ciclo di dipendenza è: prova gratis → soddisfazione → fine SWING → acquisto.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 27. ZONE VUOTE ═══════════════════════ -->
+<div class="section" id="vuote">
+  <div class="section-header">
+    <div class="section-num">27</div>
+    <h2 class="section-title">Zone Vuote — Cosa Succede</h2>
+    <p class="section-desc">L'utente è in periferia o in una zona senza persone. L'app non lo lascia a fissare il vuoto.</p>
+  </div>
+
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">🗺️ Zona vuota</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="min-height:80px; display:flex; align-items:center; justify-content:center; background:var(--bg-elevated);">
+        <div style="text-align:center; color:var(--text-muted);">
+          <div style="font-size:1.5rem; margin-bottom:0.3rem;">😴</div>
+          <div style="font-size:0.9rem; font-weight:600;">Nessuno qui per ora</div>
+        </div>
+      </div>
+      <div class="phone-element" style="border:1px solid var(--gold);">
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; font-weight:600; margin-bottom:0.3rem;">Zone attive vicino a te</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+          <span style="font-size:0.85rem;">🔥 Santa Croce</span>
+          <span style="font-size:0.8rem; color:var(--green); font-weight:600;">23 persone</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+          <span style="font-size:0.85rem;">🟡 Santo Spirito</span>
+          <span style="font-size:0.8rem; color:var(--gold);">12 persone</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.85rem;">🟢 Duomo</span>
+          <span style="font-size:0.8rem; color:var(--green);">8 persone</span>
+        </div>
+      </div>
+      <div class="phone-element" style="text-align:center;">
+        <div style="display:inline-block; background:linear-gradient(135deg, var(--purple), var(--gold)); padding:0.6rem 1.5rem; border-radius:99px; font-weight:700; font-size:0.85rem;">📍 Portami alla zona più vicina</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box green-box" style="max-width:700px; margin:2rem auto;">
+    <h4>Logica "zona vuota"</h4>
+    <ul>
+      <li><strong>Se la zona ha 0 persone:</strong> mostra "Nessuno qui per ora" + suggerimento zone attive vicine con conteggio</li>
+      <li><strong>Bottone "Portami là":</strong> apre la navigazione verso la zona attiva più vicina</li>
+      <li><strong>Notifica futura:</strong> "Vuoi essere avvisato quando qualcuno arriva nella tua zona?" → toggle on → push quando qualcuno entra</li>
+      <li><strong>Nessuna zona vuota sulla mappa:</strong> le zone con 0 persone appaiono grigie/spente, non scompaiono. L'utente capisce che esistono ma sono inattive.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 28. KPI ═══════════════════════ -->
+<div class="section" id="kpi">
+  <div class="section-header">
+    <div class="section-num">28</div>
+    <h2 class="section-title">KPI — Cosa Misuriamo</h2>
+    <p class="section-desc">I numeri che i fondatori guardano ogni settimana per capire se SWINGLE sta funzionando.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto;">
+    <div class="info-box green-box">
+      <h4>📥 Acquisizione</h4>
+      <ul>
+        <li><strong>Download totali</strong></li>
+        <li><strong>Registrazioni completate</strong> (% completamento profilo)</li>
+        <li><strong>Costo per acquisizione (CPA)</strong> — quanto costa portare 1 utente</li>
+        <li><strong>Fonte acquisizione:</strong> organico vs ads vs referral vs influencer</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>🔄 Engagement</h4>
+      <ul>
+        <li><strong>DAU / MAU</strong> — utenti attivi giornalieri e mensili</li>
+        <li><strong>Sessioni/giorno per utente</strong></li>
+        <li><strong>Tempo medio in app</strong></li>
+        <li><strong>Richieste inviate/giorno</strong></li>
+        <li><strong>Cacce completate/settimana</strong></li>
+        <li><strong>Tasso accettazione richieste</strong></li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>💰 Monetizzazione</h4>
+      <ul>
+        <li><strong>Conversione FREE → PREMIUM</strong> (%)</li>
+        <li><strong>Conversione FREE → VIP</strong> (%)</li>
+        <li><strong>ARPU</strong> — ricavo medio per utente</li>
+        <li><strong>SWING venduti/settimana</strong> (volume + €)</li>
+        <li><strong>LTV</strong> — lifetime value per piano</li>
+        <li><strong>Churn rate</strong> — % abbonati che disdicono</li>
+      </ul>
+    </div>
+
+    <div class="info-box red-box">
+      <h4>📉 Retention & Salute</h4>
+      <ul>
+        <li><strong>Retention Day 1 / Day 7 / Day 30</strong></li>
+        <li><strong>Tasso no-show</strong> alle cacce</li>
+        <li><strong>Segnalazioni/blocchi per settimana</strong></li>
+        <li><strong>Tempo medio registrazione → primo match</strong></li>
+        <li><strong>NPS</strong> — Net Promoter Score (survey in-app)</li>
+        <li><strong>Zone con densità 0</strong> — quante zone vuote?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:2rem auto;">
+    <h4>📊 Dashboard Fondatori</h4>
+    <p>Ogni lunedì mattina: email automatica ai 3 fondatori con i KPI della settimana. Evidenziati in verde quelli in crescita, in rosso quelli in calo. Il numero più importante da monitorare nei primi 3 mesi: <strong>Retention Day 7</strong> — se la gente torna dopo una settimana, il prodotto funziona.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 29. AI PROATTIVA ═══════════════════════ -->
+<div class="section" id="aiproactive">
+  <div class="section-header">
+    <div class="section-num">29</div>
+    <h2 class="section-title">AI Proattiva — L'App che Ti Trova</h2>
+    <p class="section-desc">SWINGLE non aspetta che l'utente cerchi. L'AI lavora in background e porta i match all'utente. Tre livelli di intelligenza.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto;">
+    <div class="info-box green-box">
+      <h4>🔔 Livello A — Radar in Tempo Reale</h4>
+      <p style="margin-bottom:0.75rem;"><strong>Disponibile da: Lancio</strong></p>
+      <ul>
+        <li>L'AI monitora in background le persone che entrano nel tuo raggio d'azione</li>
+        <li>Quando trova un match ad alta affinità: push notification immediata</li>
+        <li><strong>"Match al 92% a 1.5km da te in questo momento! Vuoi interagire?"</strong></li>
+        <li>L'utente non deve aprire l'app e cercare — l'app lo trova</li>
+        <li>Frequenza controllata: massimo 3-5 notifiche al giorno (no spam)</li>
+        <li>Funziona in background — anche quando l'app è chiusa</li>
+      </ul>
+      <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted);"><em>Impatto: l'utente sente che l'app lavora per lui. Apre l'app motivato, non per scrollare.</em></p>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>🧠 Livello B — Apprendimento Abitudini</h4>
+      <p style="margin-bottom:0.75rem;"><strong>Disponibile da: Mese 3-4 (dati sufficienti)</strong></p>
+      <ul>
+        <li>Dopo 1-2 settimane l'AI impara le tue abitudini: dove vai, quando, in che modalità</li>
+        <li>Sa che il lunedì sera sei in Santo Spirito, il sabato in Cascine</li>
+        <li>Pre-calcola i match migliori per gli orari e le zone dove sarai</li>
+        <li>Quando arrivi nella zona abituale: <strong>"Ho già trovato 3 match per te stasera qui!"</strong></li>
+        <li>Suggerisce nuove zone: "Di solito sei in Santa Croce. Stasera Santo Spirito ha 30 persone — provaci!"</li>
+      </ul>
+      <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted);"><em>Impatto: l'app diventa un concierge personale. Più la usi, più è intelligente.</em></p>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>📌 Livello C — Prenotazione Match</h4>
+      <p style="margin-bottom:0.75rem;"><strong>Disponibile da: Mese 4-5 (VIP only)</strong></p>
+      <ul>
+        <li>Sei a casa, vedi un match perfetto (95%) dall'altra parte della città</li>
+        <li>Troppo lontano ora, ma vuoi quel match. Tocca <strong>"Prenota interesse"</strong></li>
+        <li>Se l'altro fa lo stesso → <strong>match reciproco!</strong></li>
+        <li>Entrambi ricevono: "Avete un match reciproco! Scegliete quando e dove incontrarvi"</li>
+        <li>Si apre una mini-chat per organizzare: giorno, ora, zona preferita</li>
+        <li>Quando entrambi sono nella zona scelta → parte la Caccia al Tesoro</li>
+      </ul>
+      <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted);"><em>Impatto: nessun match perso per la distanza. L'utente non si sente frustrato dal "troppo lontano".</em></p>
+    </div>
+  </div>
+
+  <!-- Phone mockup - radar notification -->
+  <div class="phone" style="max-width:400px; margin:2rem auto;">
+    <div class="phone-header">
+      <span class="phone-title">🔔 Notifica Radar AI</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="border-left:3px solid var(--gold); background:linear-gradient(135deg, rgba(245,158,11,0.05), var(--bg-elevated));">
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; font-weight:600;">⚡ Match trovato dall'AI</div>
+        <div style="font-weight:600; font-size:1rem; margin:0.3rem 0;">Match al 92% a 1.5km da te!</div>
+        <div style="font-size:0.85rem; color:var(--text-secondary);">📍 Zona Duomo · 🚶 A piedi · Adesso</div>
+        <div style="font-size:1.3rem; margin-top:0.5rem;">🔥 🌶️ 🏨 · 🎵 💃 🍷</div>
+        <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+          <div style="flex:1; background:var(--green); text-align:center; padding:0.5rem; border-radius:99px; font-weight:700; font-size:0.85rem;">Interagisci!</div>
+          <div style="flex:1; background:var(--bg-elevated); border:1px solid var(--border); text-align:center; padding:0.5rem; border-radius:99px; font-size:0.85rem; color:var(--text-muted);">Dopo</div>
+        </div>
+      </div>
+      <div class="phone-element" style="border-left:3px solid var(--purple); opacity:0.7;">
+        <div style="font-size:0.75rem; color:var(--purple-light); text-transform:uppercase; font-weight:600;">📌 Match prenotato</div>
+        <div style="font-weight:600; font-size:0.9rem; margin:0.2rem 0;">Match reciproco confermato!</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary);">Organizzate l'incontro per domani sera 🎯</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box red-box" style="max-width:700px; margin:2rem auto;">
+    <h4>⚠️ Limiti Anti-Spam</h4>
+    <ul>
+      <li><strong>Radar (Livello A):</strong> massimo 3-5 notifiche push al giorno, solo per match ≥70% affinità</li>
+      <li><strong>Abitudini (Livello B):</strong> suggerimenti solo quando arrivi in una zona, mai a casa se non richiesto</li>
+      <li><strong>Prenotazione (Livello C):</strong> massimo 3 prenotazioni attive contemporaneamente. Scadono dopo 48h se non confermate</li>
+      <li><strong>L'utente controlla tutto:</strong> Profilo → Impostazioni → AI → toggle per ogni livello</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 30. GDPR & AI COMPLIANCE ═══════════════════════ -->
+<div class="section" id="gdprai">
+  <div class="section-header">
+    <div class="section-num">30</div>
+    <h2 class="section-title">GDPR & AI Compliance</h2>
+    <p class="section-desc">Ogni livello dell'AI Proattiva ha requisiti legali specifici. Qui definiamo cosa serve prima di lanciare ogni funzionalità.</p>
+  </div>
+
+  <!-- DPIA -->
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>📋 DPIA — Data Protection Impact Assessment (Obbligatoria)</h4>
+    <p style="margin-bottom:0.75rem;">Il GDPR Art. 35 richiede una DPIA quando il trattamento dati include profilazione o monitoraggio sistematico. Il Livello A (radar GPS background) e il Livello B (apprendimento abitudini) rientrano in entrambe le categorie.</p>
+    <ul>
+      <li><strong>Chi la redige:</strong> il DPO esterno (~€200/mese, già nel budget)</li>
+      <li><strong>Costo DPIA:</strong> €1.000-2.000 una tantum</li>
+      <li><strong>Quando:</strong> PRIMA di lanciare il Livello A e B. Non dopo.</li>
+      <li><strong>Contenuto:</strong> descrizione trattamento, necessità, rischi per gli utenti, misure di mitigazione</li>
+      <li><strong>Aggiornamento:</strong> ogni volta che cambia la logica AI o si aggiungono dati</li>
+    </ul>
+  </div>
+
+  <!-- 3 CONSENT LAYERS -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--purple-light);">🔒 I 3 Consensi Separati</h3>
+  <p style="text-align:center; color:var(--text-secondary); max-width:700px; margin:0 auto 1.5rem; font-size:0.95rem;">Non basta un consenso unico. Il GDPR richiede consensi specifici, granulari, revocabili. L'utente deve poter dire "sì a questo, no a quello" e l'app deve funzionare in ogni combinazione.</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>✅ Consenso 1 — Base (Obbligatorio)</h4>
+      <p style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted);">GDPR Art. 6(1)(b) — necessario per il servizio</p>
+      <ul>
+        <li><strong>Cosa copre:</strong> T&C, privacy policy, funzionamento base dell'app</li>
+        <li><strong>Dati:</strong> profilo, emoji, telefono (hash), foto</li>
+        <li><strong>GPS:</strong> posizione approssimativa per la mappa</li>
+        <li><strong>Senza questo:</strong> non puoi usare l'app</li>
+        <li><strong>Quando:</strong> alla registrazione, prima di tutto</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>📍 Consenso 2 — Radar Background (Opzionale)</h4>
+      <p style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted);">GDPR Art. 6(1)(a) + Art. 7 — consenso esplicito</p>
+      <ul>
+        <li><strong>Cosa copre:</strong> Livello A — GPS in background, notifiche radar</li>
+        <li><strong>Popup dedicato:</strong> "Vuoi che SWINGLE ti avvisi quando un match è vicino? Richiede la tua posizione in background."</li>
+        <li><strong>Toggle ON/OFF</strong> in Impostazioni → Privacy</li>
+        <li><strong>Senza questo:</strong> l'app funziona normalmente, ma niente notifiche radar. L'utente cerca manualmente.</li>
+        <li><strong>Apple:</strong> mostra avviso periodico "SWINGLE sta usando la posizione in background"</li>
+        <li><strong>Google:</strong> richiede permesso "Sempre" vs "Solo quando in uso"</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🧠 Consenso 3 — Profilazione (Opzionale)</h4>
+      <p style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted);">GDPR Art. 22 + Art. 6(1)(a) — profilazione automatizzata</p>
+      <ul>
+        <li><strong>Cosa copre:</strong> Livello B — apprendimento abitudini, pattern di movimento, suggerimenti personalizzati</li>
+        <li><strong>Popup dedicato:</strong> "Vuoi che SWINGLE impari le tue abitudini per suggerirti match migliori? Analizzeremo dove vai e quando."</li>
+        <li><strong>Toggle ON/OFF</strong> in Impostazioni → Privacy</li>
+        <li><strong>Senza questo:</strong> l'app funziona, AI Optimizer funziona, ma niente suggerimenti basati su abitudini</li>
+        <li><strong>Diritto di spiegazione:</strong> l'utente può chiedere "Perché mi suggerisci questa zona?" e l'AI deve rispondere in modo comprensibile</li>
+        <li><strong>Diritto di cancellazione profilo comportamentale:</strong> "Cancella i miei pattern" senza cancellare l'account</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT WORKS WITHOUT CONSENT -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--green);">✅ Cosa funziona con ogni combinazione di consensi</h3>
+
+  <div style="overflow-x:auto; max-width:800px; margin:0 auto 2rem;">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Funzionalità</th>
+        <th>Solo Base</th>
+        <th>Base + Radar</th>
+        <th>Base + Radar + Profil.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Mappa e zone</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Vedere persone</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Mandare richieste</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Caccia al Tesoro</td><td class="check">✓ (GPS on-demand)</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>LOCALE</td><td class="check">✓ (GPS on-demand)</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>AI Optimizer</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Chat & Messaggi</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>CASA diario</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Radar notifiche background</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>"Match vicino a te!" push</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Suggerimenti basati su abitudini</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+      <tr><td>"Ho trovato 3 match per stasera"</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+      <tr><td>Suggerimento nuove zone</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+      <tr><td>Prenotazione match (VIP)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- PER-LEVEL REQUIREMENTS -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--gold);">⚖️ Requisiti Legali per Livello</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>Livello A — Radar</h4>
+      <ul>
+        <li>✅ DPIA completata</li>
+        <li>✅ Consenso 2 ottenuto (opt-in esplicito)</li>
+        <li>✅ Privacy policy aggiornata con sezione "Geolocalizzazione in background"</li>
+        <li>✅ Compliance Apple App Tracking Transparency (ATT)</li>
+        <li>✅ Compliance Google "Background Location Access" policy</li>
+        <li>✅ GPS a basso consumo (significativo/ridotto, non preciso continuo)</li>
+        <li>✅ Dati posizione cancellati dopo 24h</li>
+        <li>✅ Toggle revoca in Impostazioni</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>Livello B — Abitudini</h4>
+      <ul>
+        <li>✅ Tutto il Livello A +</li>
+        <li>✅ Consenso 3 ottenuto (opt-in esplicito per profilazione)</li>
+        <li>✅ DPIA aggiornata per includere profilazione</li>
+        <li>✅ Logica AI spiegabile (Art. 22 — diritto di spiegazione)</li>
+        <li>✅ Pulsante "Cancella profilo comportamentale" funzionante</li>
+        <li>✅ Pattern comportamentali anonimizzati dopo 90 giorni di inattività</li>
+        <li>✅ Nessuna condivisione pattern con terzi. Mai.</li>
+        <li>✅ Toggle revoca in Impostazioni</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>Livello C — Prenotazione</h4>
+      <ul>
+        <li>✅ Nessun requisito aggiuntivo</li>
+        <li>✅ È un'azione volontaria dell'utente (non profilazione)</li>
+        <li>✅ Dati scambiati: zona preferita + disponibilità</li>
+        <li>✅ Rientra nel consenso base</li>
+        <li>✅ Prenotazioni scadute cancellate automaticamente</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SETTINGS MOCKUP -->
+  <div class="phone" style="max-width:400px; margin:2rem auto;">
+    <div class="phone-header">
+      <span class="phone-title">⚙️ Impostazioni → Privacy</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">📍 Radar in Background</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Ricevi notifiche quando un match è vicino</div>
+          </div>
+          <div style="width:44px; height:24px; background:var(--green); border-radius:12px; position:relative;">
+            <div style="width:20px; height:20px; background:white; border-radius:50%; position:absolute; right:2px; top:2px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">🧠 Apprendimento Abitudini</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">L'AI impara le tue zone e orari preferiti</div>
+          </div>
+          <div style="width:44px; height:24px; background:var(--green); border-radius:12px; position:relative;">
+            <div style="width:20px; height:20px; background:white; border-radius:50%; position:absolute; right:2px; top:2px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-element">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">📊 Marketing & Promozioni</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Email e push promozionali</div>
+          </div>
+          <div style="width:44px; height:24px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px; position:relative;">
+            <div style="width:20px; height:20px; background:var(--text-muted); border-radius:50%; position:absolute; left:2px; top:2px;"></div>
+          </div>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">Senza Consenso 3: promozioni generiche. Con Consenso 3: offerte mirate basate sulle tue abitudini.</div>
+      </div>
+      <div class="divider"></div>
+      <div class="phone-element">
+        <div style="color:var(--blue); font-weight:600; font-size:0.85rem;">📥 Scarica i miei dati</div>
+      </div>
+      <div class="phone-element">
+        <div style="color:var(--gold); font-weight:600; font-size:0.85rem;">🧹 Cancella profilo comportamentale</div>
+        <div style="font-size:0.7rem; color:var(--text-muted);">Elimina i pattern appresi dall'AI. Il tuo account resta attivo.</div>
+      </div>
+      <div class="phone-element">
+        <div style="color:var(--red); font-weight:600; font-size:0.85rem;">🗑️ Cancella account</div>
+        <div style="font-size:0.7rem; color:var(--text-muted);">Irreversibile. Tutti i dati eliminati entro 30 giorni.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:2rem auto;">
+    <h4>📅 Timeline Compliance</h4>
+    <ul>
+      <li><strong>Mese 0-1 (pre-lancio):</strong> DPO ingaggiato, privacy policy redatta, consenso base implementato, DPIA iniziata per Livello A</li>
+      <li><strong>Mese 2 (lancio):</strong> DPIA Livello A completata, radar lanciato con consenso opzionale</li>
+      <li><strong>Mese 3:</strong> DPIA aggiornata per Livello B, consenso profilazione implementato</li>
+      <li><strong>Mese 4:</strong> Livello B live con opt-in esplicito</li>
+      <li><strong>Mese 5:</strong> Livello C live (no requisiti GDPR aggiuntivi)</li>
+      <li><strong>Ogni 6 mesi:</strong> audit DPO, revisione DPIA, aggiornamento privacy policy se necessario</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--purple); max-width:700px; margin:0 auto;">
+    <h4>💰 Costi Compliance Aggiuntivi</h4>
+    <ul>
+      <li><strong>DPO esterno:</strong> ~€200/mese (già nel budget)</li>
+      <li><strong>DPIA iniziale:</strong> €1.000-2.000 una tantum</li>
+      <li><strong>DPIA aggiornamento:</strong> €500-800 per aggiornamento</li>
+      <li><strong>Consulenza legale privacy policy:</strong> €500-1.000 una tantum</li>
+      <li><strong>Totale primo anno:</strong> ~€4.000-5.000 per compliance completa</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 31. PAGAMENTI ═══════════════════════ -->
+<div class="section" id="pagamenti">
+  <div class="section-header">
+    <div class="section-num">31</div>
+    <h2 class="section-title">Pagamenti</h2>
+    <p class="section-desc">Come l'utente paga abbonamenti e pacchetti SWING. Semplice, sicuro, conforme alle regole App Store.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>📱 In-App Purchase (obbligatorio)</h4>
+      <ul>
+        <li><strong>Apple App Store:</strong> Apple IAP obbligatorio per abbonamenti e beni digitali (SWING Token). Apple trattiene il 30% il primo anno, 15% dal secondo anno (Small Business Program se ricavi &lt; $1M)</li>
+        <li><strong>Google Play:</strong> Google Play Billing obbligatorio. Google trattiene il 15% sui primi $1M, poi 30%</li>
+        <li><strong>Perché obbligatorio:</strong> sia Apple che Google richiedono che i beni digitali (token, abbonamenti, funzionalità premium) passino per il loro sistema di pagamento. Non si può bypassare.</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>💳 Metodi disponibili per l'utente</h4>
+      <ul>
+        <li><strong>Apple Pay</strong> — one-tap, il più usato su iOS</li>
+        <li><strong>Google Pay</strong> — one-tap su Android</li>
+        <li><strong>Carta di credito/debito</strong> — salvata nell'account App Store/Google Play</li>
+        <li><strong>PayPal</strong> — se collegato all'account store</li>
+        <li>L'utente NON inserisce dati carta direttamente in SWINGLE — tutto passa dallo store</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🔄 Gestione abbonamenti</h4>
+      <ul>
+        <li><strong>Rinnovo automatico:</strong> PREMIUM e VIP si rinnovano mensilmente</li>
+        <li><strong>Cancellazione:</strong> l'utente cancella dallo store (Apple/Google), non dall'app. L'app mostra un link diretto alle impostazioni abbonamento dello store</li>
+        <li><strong>Downgrade:</strong> da VIP a PREMIUM o FREE — attivo alla fine del periodo pagato</li>
+        <li><strong>Upgrade:</strong> da FREE/PREMIUM a VIP — attivo immediatamente, pro-rata sul periodo restante</li>
+        <li><strong>Rimborsi:</strong> gestiti da Apple/Google (non da SWINGLE direttamente)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>⚠️ Impatto sulle Revenue — La "Apple/Google Tax"</h4>
+    <table style="width:100%; margin-top:0.5rem;">
+      <tr><td style="padding:0.3rem 0;"><strong>Abbonamento VIP €19,99/mese</strong></td><td style="text-align:right;">L'utente paga €19,99</td></tr>
+      <tr><td style="padding:0.3rem 0; color:var(--red);">Commissione Apple/Google (15-30%)</td><td style="text-align:right; color:var(--red);">-€3,00 / -€6,00</td></tr>
+      <tr style="border-top:1px solid var(--border);"><td style="padding:0.3rem 0; font-weight:700;">SWINGLE riceve</td><td style="text-align:right; font-weight:700; color:var(--green);">€13,99 — €16,99</td></tr>
+    </table>
+    <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);">Questo impatto è già calcolato nelle proiezioni di ricavo della Sezione 20. I prezzi sono stati fissati tenendo conto della commissione.</p>
+  </div>
+
+  <!-- Payment flow mockup -->
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">🛒 Acquista SWING</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element" style="border:2px solid var(--gold); background:linear-gradient(135deg, rgba(245,158,11,0.05), var(--bg-elevated));">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:1rem;">🪙 50 SWING</div>
+            <div style="font-size:0.75rem; color:var(--green);">-28% rispetto al prezzo singolo</div>
+          </div>
+          <div style="font-weight:700; font-size:1.1rem; color:var(--gold);">€17,99</div>
+        </div>
+      </div>
+      <div class="phone-element" style="text-align:center;">
+        <div style="display:inline-block; background:black; padding:0.7rem 2rem; border-radius:12px; font-weight:700; font-size:0.9rem;">
+           Pay · €17,99
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.5rem;">Pagamento sicuro via Apple Pay / Google Pay</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 32. REFERRAL ═══════════════════════ -->
+<div class="section" id="referral">
+  <div class="section-header">
+    <div class="section-num">32</div>
+    <h2 class="section-title">Referral — Invita un Amico</h2>
+    <p class="section-desc">Il sistema di inviti che alimenta la crescita organica. Ogni utente diventa un ambasciatore.</p>
+  </div>
+
+  <div class="flow" style="max-width:600px; margin:0 auto 2rem;">
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-action">Step 1</span> Genera link</div>
+      <div class="flow-detail">
+        L'utente va in <strong>Profilo → Invita un amico</strong>. Il sistema genera un link univoco:<br>
+        <code style="background:var(--bg-elevated); padding:0.2rem 0.5rem; border-radius:4px; font-size:0.85rem;">swingle.app/invite/ALEX2025</code><br>
+        Il codice è il nickname dell'utente + anno. Alternativa: codice numerico a 6 cifre per condivisione vocale.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-action">Step 2</span> Condividi</div>
+      <div class="flow-detail">
+        L'utente condivide tramite:<br>
+        • <strong>WhatsApp / Telegram / SMS</strong> — pulsante share nativo del telefono<br>
+        • <strong>QR Code</strong> — generato in-app, mostrabile di persona<br>
+        • <strong>Social</strong> — Instagram Story con card brandizzata SWINGLE<br>
+        • <strong>Copia link</strong> — per incollare ovunque
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-system">Step 3</span> L'amico si registra</div>
+      <div class="flow-detail">
+        L'amico clicca il link → apre l'App Store/Play Store → scarica → durante la registrazione il codice referral è <strong>pre-compilato automaticamente</strong>.<br>
+        L'amico completa il profilo (non basta scaricare — deve completare la registrazione).
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-result">Step 4</span> Entrambi premiati!</div>
+      <div class="flow-detail">
+        <strong>Chi invita:</strong> +10 SWING (accreditati quando l'amico completa il profilo)<br>
+        <strong>Chi viene invitato:</strong> +5 SWING extra (oltre ai 5 di benvenuto = 10 SWING totali al primo accesso)<br>
+        Push notification a chi invita: "Il tuo amico si è iscritto! +10 SWING per te 🎁"
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box red-box">
+      <h4>🛡️ Anti-abuse</h4>
+      <ul>
+        <li><strong>Limite:</strong> massimo 50 referral per utente (500 SWING max guadagnabili)</li>
+        <li><strong>Verifica telefono:</strong> ogni account deve avere un numero unico verificato via OTP</li>
+        <li><strong>Completamento profilo:</strong> i SWING vengono accreditati solo dopo profilo completo + prima azione (non basta registrarsi)</li>
+        <li><strong>AI anti-farm:</strong> rileva pattern sospetti (10 registrazioni dallo stesso IP in 1 ora → blocco)</li>
+      </ul>
+    </div>
+
+    <div class="info-box green-box">
+      <h4>📈 Bonus speciali (Cold Start)</h4>
+      <ul>
+        <li><strong>Primo mese di lancio:</strong> +10 SWING per invito (invece di +10 standard — uguale, ma evidenziato con campagna "Founding Member")</li>
+        <li><strong>Challenge settimanali:</strong> "Chi invita più amici questa settimana vince 100 SWING bonus"</li>
+        <li><strong>Milestone:</strong> 5 inviti = badge "Ambassador" · 10 inviti = badge "Recruiter" + 20 SWING bonus · 25 inviti = badge "Legend" + 1 mese PREMIUM gratis</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 33. SUPPORTO ═══════════════════════ -->
+<div class="section" id="supporto">
+  <div class="section-header">
+    <div class="section-num">33</div>
+    <h2 class="section-title">Supporto Utente</h2>
+    <p class="section-desc">Come l'utente ci contatta, dove trova aiuto, e come gestiamo le richieste.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>📖 Help Center In-App</h4>
+      <ul>
+        <li><strong>Posizione:</strong> Profilo → Aiuto & Supporto</li>
+        <li><strong>FAQ organizzate per categorie:</strong> Account, Pagamenti, SWING Token, Caccia al Tesoro, LOCALE, Privacy, Problemi tecnici</li>
+        <li><strong>Cerca:</strong> barra di ricerca per trovare risposte velocemente</li>
+        <li><strong>Tutorial interattivi:</strong> mini-guide animate per le funzionalità principali (recuperabili dal mini-tutorial dell'onboarding)</li>
+        <li><strong>Aggiornato:</strong> FAQ gestite da CMS, aggiornabili senza rilascio app</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>💬 Contatto Diretto</h4>
+      <ul>
+        <li><strong>Chat supporto in-app:</strong> form di contatto con categorie (non chat live al lancio — troppo costosa)</li>
+        <li><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="10636560607f62647f506367797e777c753e716060">[email&#160;protected]</a> — risposta entro 24-48 ore lavorative</li>
+        <li><strong>Tempo di risposta target:</strong> 24h per problemi pagamento, 48h per tutto il resto</li>
+        <li><strong>Segnalazione utente:</strong> canale separato dal supporto generico, priorità alta (sicurezza)</li>
+        <li><strong>Escalation:</strong> problemi non risolti entro 72h → escalation automatica ai fondatori</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🤖 Futuro: AI Support (Mese 6+)</h4>
+      <ul>
+        <li><strong>Chatbot AI</strong> per risposte immediate alle FAQ più comuni</li>
+        <li><strong>Riconoscimento problema:</strong> l'utente descrive il problema, l'AI categorizza e suggerisce la soluzione</li>
+        <li><strong>Fallback umano:</strong> se l'AI non risolve → passa automaticamente al form di contatto con il contesto pre-compilato</li>
+        <li><strong>Costo stimato:</strong> API Claude/GPT ~€50-100/mese per il volume iniziale</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phone" style="max-width:400px; margin:0 auto;">
+    <div class="phone-header">
+      <span class="phone-title">❓ Aiuto & Supporto</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-element">
+        <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; font-size:0.85rem; color:var(--text-muted);">🔍 Cerca un argomento...</div>
+      </div>
+      <div class="phone-element">
+        <div style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; font-weight:600; margin-bottom:0.5rem;">Categorie</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem;">
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">👤 Account</div>
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">💳 Pagamenti</div>
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">🪙 SWING</div>
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">🎯 Caccia</div>
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">📍 LOCALE</div>
+          <div style="background:var(--bg-elevated); padding:0.5rem; border-radius:8px; text-align:center; font-size:0.8rem;">🔒 Privacy</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="phone-element" style="text-align:center;">
+        <div style="display:inline-block; background:var(--purple); padding:0.6rem 1.5rem; border-radius:99px; font-weight:700; font-size:0.85rem;">✉️ Contattaci</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 34. GRUPPI & CACCIA ═══════════════════════ -->
+<div class="section" id="gruppi">
+  <div class="section-header">
+    <div class="section-num">34</div>
+    <h2 class="section-title">Gruppi durante la Caccia al Tesoro</h2>
+    <p class="section-desc">Come funziona quando due gruppi matchano? Chi decide? Come si muovono? Il flusso completo.</p>
+  </div>
+
+  <div class="info-box" style="border-left:4px solid var(--gold); max-width:700px; margin:0 auto 2rem;">
+    <h4>👥 Premessa: la struttura del Gruppo</h4>
+    <ul>
+      <li>Ogni gruppo ha un <strong>Leader</strong> (chi crea il gruppo)</li>
+      <li>Il Leader gestisce: emoji/blocchi del gruppo, richieste, accettazioni</li>
+      <li>Il gruppo ha una composizione (es. 2M+1F) e una descrizione interna visibile solo ai membri</li>
+      <li>Il matching è basato sugli emoji del GRUPPO, non dei singoli membri</li>
+    </ul>
+  </div>
+
+  <div class="flow" style="max-width:600px; margin:0 auto 2rem;">
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-action">1</span> Il Leader manda la richiesta</div>
+      <div class="flow-detail">
+        Solo il Leader può inviare e accettare richieste per conto del gruppo. I membri vedono una notifica "Il tuo gruppo ha una nuova richiesta!" ma non possono accettare/rifiutare — decidere è compito del Leader.<br>
+        <em style="color:var(--text-muted);">Questo evita confusione e decisioni contraddittorie.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-system">2</span> L'altro Leader accetta</div>
+      <div class="flow-detail">
+        Il Leader dell'altro gruppo vede la richiesta nelle sue Richieste. Accetta → parte la Caccia al Tesoro. Cosa vede dipende dal piano (FREE: solo "richiesta da un gruppo", VIP: composizione M/F + % + emoji).
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">3</span> Punto di ritrovo calcolato</div>
+      <div class="flow-detail">
+        L'AI calcola il punto di ritrovo basandosi sulla <strong>posizione dei due Leader</strong> (non di tutti i membri). Il Leader condivide il punto con il proprio gruppo via chat interna.<br>
+        <strong>Modalità spostamento:</strong> il gruppo si muove nella modalità scelta dal Leader (piedi/macchina). Se i membri sono in posti diversi, si radunano prima dal Leader, poi partono insieme.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-gold">
+      <div class="flow-label"><span class="flow-tag tag-screen">4</span> Navigazione — tutti vedono la mappa</div>
+      <div class="flow-detail">
+        <strong>Ogni membro</strong> del gruppo vede la mappa con il percorso verso il punto di ritrovo. La foto blur dell'altro gruppo si schiara per tutti contemporaneamente. Trivia: i membri rispondono individualmente, il punteggio è la media del gruppo.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-pink">
+      <div class="flow-label"><span class="flow-tag tag-decision">5</span> Chi può annullare?</div>
+      <div class="flow-detail">
+        <strong>Solo il Leader</strong> può annullare la caccia per tutto il gruppo. I membri possono "uscire" individualmente dal gruppo (il gruppo continua con i restanti). Se il Leader esce → il membro più anziano diventa Leader. Se restano meno di 2 persone → caccia annullata automaticamente.
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-green">
+      <div class="flow-label"><span class="flow-tag tag-result">6</span> Arrivo e post-match</div>
+      <div class="flow-detail">
+        I due gruppi si incontrano al punto di ritrovo. Schermata celebrativa per tutti. Feedback: ogni membro dà il suo feedback individuale (l'altro gruppo non lo vede). SWING: +2 a ogni membro di entrambi i gruppi. "Vuoi restare in contatto?": ogni membro sceglie individualmente.
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; max-width:900px; margin:0 auto;">
+    <div class="info-box purple-box">
+      <h4>💬 Chat durante la Caccia (Gruppo)</h4>
+      <ul>
+        <li><strong>Chat interna gruppo:</strong> sempre attiva, libera (per coordinarsi: "Ci vediamo al bar X e partiamo")</li>
+        <li><strong>Chat tra gruppi:</strong> messaggi preimpostati (come singolo vs singolo in PIAZZA). Il Leader invia per conto del gruppo</li>
+        <li><strong>Dopo l'incontro:</strong> si apre una chat di gruppo completa tra tutti i membri di entrambi i gruppi</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>🔢 Combinazioni possibili</h4>
+      <ul>
+        <li><strong>Gruppo vs Gruppo:</strong> 2-6 persone da un lato, 2-6 dall'altro. Leader gestiscono tutto.</li>
+        <li><strong>Singolo vs Gruppo:</strong> il singolo vede "Stai matchando con un gruppo di 3 (2M+1F)". Il singolo decide se accettare sapendo che incontra più persone.</li>
+        <li><strong>Gruppi misti M/F:</strong> il matching tiene conto della composizione. Gruppo 3M cerca Gruppo 3F? L'AI prioritizza la composizione compatibile.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 35. MODERAZIONE ═══════════════════════ -->
+<div class="section" id="moderazione">
+  <div class="section-header">
+    <div class="section-num">35</div>
+    <h2 class="section-title">Moderazione Contenuti & Foto Verification</h2>
+    <p class="section-desc">Chi controlla le foto? Come si verifica l'identità? Come si gestiscono le segnalazioni? Il sistema completo.</p>
+  </div>
+
+  <!-- 3 LAYERS -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--purple-light);">🛡️ Tre Livelli di Protezione</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; max-width:1000px; margin:0 auto 2rem;">
+    <div class="info-box green-box">
+      <h4>🤖 Livello 1 — AI Automatica (Istantaneo)</h4>
+      <ul>
+        <li><strong>Scan foto al caricamento:</strong> AI analizza ogni foto caricata nel profilo in tempo reale</li>
+        <li><strong>Rileva automaticamente:</strong> nudità/contenuto esplicito, foto di personaggi famosi, immagini stock/rubate (reverse image search), foto con minori, testo/spam sovrapposto, qualità troppo bassa (&lt;200px)</li>
+        <li><strong>Azione:</strong> foto bloccata immediatamente + notifica "La tua foto non rispetta le linee guida. Caricane un'altra."</li>
+        <li><strong>Strumento:</strong> AWS Rekognition o Google Cloud Vision (~€0,001 per immagine = irrisorio)</li>
+      </ul>
+    </div>
+
+    <div class="info-box purple-box">
+      <h4>📸 Livello 2 — Selfie Verification (Opzionale)</h4>
+      <ul>
+        <li><strong>Cosa:</strong> l'utente scatta un selfie in tempo reale con una posa richiesta (tipo "gira la testa a destra")</li>
+        <li><strong>L'AI confronta</strong> il selfie con le foto del profilo → face matching</li>
+        <li><strong>Se il match è positivo:</strong> badge "✓ Verificato" visibile a tutti nel profilo</li>
+        <li><strong>Se il match è negativo:</strong> "Le foto non corrispondono. Aggiorna il profilo o riprova."</li>
+        <li><strong>Opzionale</strong> ma incentivato: utenti verificati appaiono più in alto nel ranking AI</li>
+        <li><strong>VIP extra:</strong> verifica obbligatoria per VIP (anti-catfishing premium)</li>
+      </ul>
+    </div>
+
+    <div class="info-box gold-box">
+      <h4>👥 Livello 3 — Revisione Umana (Escalation)</h4>
+      <ul>
+        <li><strong>Quando:</strong> 3+ segnalazioni da utenti diversi sullo stesso profilo, oppure AI dubbia (score 50-80%)</li>
+        <li><strong>Chi:</strong> team interno (al lancio: i 3 fondatori a turno, poi moderatori dedicati con la crescita)</li>
+        <li><strong>Tempo:</strong> revisione entro 24h dalla segnalazione</li>
+        <li><strong>Azioni possibili:</strong> foto rimossa + avviso, profilo sospeso temporaneamente (7 giorni), ban permanente (per recidivi o casi gravi)</li>
+        <li><strong>L'utente bloccato:</strong> riceve notifica con motivo generico + possibilità di appello via supporto</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SEGNALAZIONI FLOW -->
+  <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--gold);">⚠️ Flusso Segnalazioni</h3>
+
+  <div class="flow" style="max-width:600px; margin:0 auto 2rem;">
+    <div class="flow-step highlight-red">
+      <div class="flow-label"><span class="flow-tag tag-action">1</span> Utente segnala</div>
+      <div class="flow-detail">
+        Tocca "Segnala" sul profilo dell'altro. Scelta motivo rapida:<br>
+        <strong>Foto false</strong> · <strong>Comportamento inappropriato</strong> · <strong>Spam/bot</strong> · <strong>Molestie</strong> · <strong>Minorenne</strong> · <strong>Altro</strong><br>
+        <em style="color:var(--text-muted);">Opzionale: testo aggiuntivo per dettagli. Max 200 caratteri.</em>
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-blue">
+      <div class="flow-label"><span class="flow-tag tag-system">2</span> Sistema valuta</div>
+      <div class="flow-detail">
+        <strong>1 segnalazione:</strong> registrata, nessuna azione automatica<br>
+        <strong>2 segnalazioni (utenti diversi):</strong> profilo flaggato per revisione + foto verificate da AI<br>
+        <strong>3+ segnalazioni:</strong> profilo sospeso temporaneamente in attesa di revisione umana<br>
+        <strong>"Minorenne" o "Molestie":</strong> escalation immediata (revisione entro 4h, non 24h)
+      </div>
+    </div>
+    <div class="flow-arrow"></div>
+
+    <div class="flow-step highlight-purple">
+      <div class="flow-label"><span class="flow-tag tag-decision">3</span> Revisione umana</div>
+      <div class="flow-detail">
+        Il team verifica il profilo e le segnalazioni. Decisioni possibili:<br>
+        • <strong>Falso allarme:</strong> profilo ripristinato, segnalante notificato<br>
+        • <strong>Foto rimossa:</strong> l'utente riceve avviso + deve caricare nuova foto<br>
+        • <strong>Sospensione 7 giorni:</strong> per violazioni moderate<br>
+        • <strong>Ban permanente:</strong> per violazioni gravi (molestie, minori, frode)
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT'S NOT ALLOWED -->
+  <div class="info-box red-box" style="max-width:700px; margin:0 auto 2rem;">
+    <h4>🚫 Linee Guida Foto — Cosa NON è permesso</h4>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.5rem;">
+      <div style="font-size:0.85rem;">❌ Nudità o contenuto esplicito</div>
+      <div style="font-size:0.85rem;">❌ Foto con minori</div>
+      <div style="font-size:0.85rem;">❌ Foto di personaggi famosi</div>
+      <div style="font-size:0.85rem;">❌ Foto stock / rubate</div>
+      <div style="font-size:0.85rem;">❌ Foto di gruppo (deve essere solo tu)</div>
+      <div style="font-size:0.85rem;">❌ Foto con testo/spam sovrapposto</div>
+      <div style="font-size:0.85rem;">❌ Foto sfocate o irriconoscibili</div>
+      <div style="font-size:0.85rem;">❌ Meme, cartoon, avatar</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="info-box" style="border-left:4px solid var(--blue); max-width:700px; margin:0 auto;">
+    <h4>📊 KPI Moderazione</h4>
+    <ul>
+      <li><strong>Tempo medio revisione:</strong> target &lt;24h (segnalazioni standard), &lt;4h (safety critical)</li>
+      <li><strong>Tasso falsi positivi AI:</strong> target &lt;5% (foto bloccate erroneamente)</li>
+      <li><strong>Utenti verificati:</strong> target 60%+ entro mese 6</li>
+      <li><strong>Segnalazioni/settimana:</strong> monitorare trend per identificare problemi sistemici</li>
+      <li><strong>Costo:</strong> AI scan ~€0,001/foto (irrisorio) + tempo fondatori per revisione umana (0 costo extra al lancio)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<div style="text-align:center; padding:4rem 2rem; border-top:1px solid var(--border);">
+  <div style="font-family:'Playfair Display', serif; font-size:2rem; margin-bottom:0.5rem; background:linear-gradient(135deg, var(--purple-light), var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">SWINGLE</div>
+  <div style="color:var(--text-muted); font-size:0.9rem;">Documento Riservato — Febbraio 2026</div>
+  <div style="color:var(--text-muted); font-size:0.8rem; margin-top:0.3rem;">Alessandro Pintaldi | Fabrizio | Andrea</div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function scrollTo_(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('.section');
+const navBtns = document.querySelectorAll('.nav-btn');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
